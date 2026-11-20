@@ -3,7 +3,8 @@
 
 [backend]
 kind = "ollama"
-base_url = "http://localhost:11434/v1"
+# 127.0.0.1, not localhost: on Windows "localhost" tries IPv6 first and every new connection waits ~2 s
+base_url = "http://127.0.0.1:11434/v1"
 # what the server was started with; recorded in every run file (scripts/serve_ollama.ps1 sets these)
 server_settings = { OLLAMA_NUM_PARALLEL = "8", OLLAMA_CONTEXT_LENGTH = "2048", OLLAMA_FLASH_ATTENTION = "1" }
 

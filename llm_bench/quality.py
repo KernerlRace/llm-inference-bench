@@ -30,14 +30,16 @@ def load_mmlu(path: Path) -> list[dict[str, Any]]:
     return [json.loads(line) for line in path.read_text(encoding="utf-8").splitlines() if line.strip()]
 
 
+SYSTEM = "You answer multiple choice questions. Reply with exactly one letter: A, B, C or D. No explanation."
+
+
 def mmlu_messages(item: dict[str, Any]) -> list[dict[str, str]]:
+    """The instruction sits in the system message: with it only in the user turn, Qwen2.5 1.5B started
+    reasoning ("To solve this problem...") on 28 of 285 questions and the 4-token answer was cut off."""
     subject = item["subject"].replace("_", " ")
     options = "\n".join(f"{letter}. {choice}" for letter, choice in zip(LETTERS, item["choices"], strict=True))
-    user = (
-        f"The following is a multiple choice question about {subject}. "
-        f"Reply with the letter of the correct answer only.\n\n{item['question']}\n{options}\nAnswer:"
-    )
-    return [{"role": "user", "content": user}]
+    user = f"Subject: {subject}\n\n{item['question']}\n{options}"
+    return [{"role": "system", "content": SYSTEM}, {"role": "user", "content": user}]
 
 
 _CHOICE = re.compile(r"(?<![A-Za-z])([ABCD])(?![A-Za-z])")

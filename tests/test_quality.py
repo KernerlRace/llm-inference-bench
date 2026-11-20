@@ -42,9 +42,10 @@ def test_parse_choice(text, expected):
 
 
 def test_prompt_lists_lettered_options():
-    content = mmlu_messages(ITEMS[0])[0]["content"]
-    assert "about astronomy" in content
-    assert "A. w\nB. x\nC. y\nD. z\nAnswer:" in content
+    system, user = mmlu_messages(ITEMS[0])
+    assert system["role"] == "system" and "exactly one letter" in system["content"]
+    assert user["content"].startswith("Subject: astronomy")
+    assert user["content"].endswith("A. w\nB. x\nC. y\nD. z")
 
 
 def test_score_counts_unparsed_as_wrong():

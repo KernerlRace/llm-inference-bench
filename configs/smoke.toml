@@ -1,0 +1,41 @@
+# A two-minute check that the harness works against a server: one small model, few repeats.
+# uv run bench --config configs/smoke.toml run --phases speed,mmlu
+
+# The benchmark grid. Point base_url at another machine (the planned inference server) and the same
+# harness runs there unchanged; [backend].kind = "openai" skips the Ollama-only steps (pull, load, unload).
+
+[backend]
+kind = "ollama"
+# 127.0.0.1, not localhost: on Windows "localhost" tries IPv6 first and every new connection waits ~2 s
+base_url = "http://127.0.0.1:11434/v1"
+# what the server was started with; recorded in every run file (scripts/serve_ollama.ps1 sets these)
+server_settings = { OLLAMA_NUM_PARALLEL = "8", OLLAMA_CONTEXT_LENGTH = "2048", OLLAMA_FLASH_ATTENTION = "1" }
+
+[grid]
+family = "qwen2.5"
+sizes = ["1.5b"]
+quants = ["q4_K_M"]
+# Ollama tag for each cell; {size} and {quant} are filled in
+tag_template = "qwen2.5:{size}-instruct-{quant}"
+# cells left out on purpose, with the reason written into the report
+[grid.skip]
+"qwen2.5:7b-instruct-fp16" = "15.2 GB of weights against 8 GB of VRAM: more than half the layers would run on the CPU"
+
+[speed]
+warmup_requests = 1
+# single stream: a ~1k-token prompt, to measure time to first token and prefill
+single_repeats = 2
+single_max_tokens = 128
+long_prompt_chars = 4200
+# concurrency sweep: short prompts, many streams at once
+concurrency = [1, 2, 4, 8]
+concurrency_repeats = 1
+concurrency_max_tokens = 64
+
+[quality]
+mmlu_file = "data/mmlu_subset.jsonl"
+mmlu_max_tokens = 4
+perplexity_text = "data/wikitext2_test.txt"
+perplexity_ctx = 512
+perplexity_chunks = 64
+llama_perplexity = "tools/llama.cpp/llama-perplexity.exe"

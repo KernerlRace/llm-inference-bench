@@ -5,6 +5,7 @@ from __future__ import annotations
 
 import json
 import re
+import time
 from collections.abc import Callable
 from typing import Any
 
@@ -62,10 +63,11 @@ class OllamaAdmin:
         return self.http.get(f"{self.url}/api/ps").json().get("models", [])
 
     def load(self, tag: str, keep_alive: str = "60m") -> float:
-        """Load a model with an empty prompt; returns the server's load time in seconds."""
+        """Load a model with an empty prompt; returns the wall time in seconds (Ollama reports 0 for this call)."""
+        t0 = time.perf_counter()
         resp = self.http.post(f"{self.url}/api/generate", json={"model": tag, "keep_alive": keep_alive})
         resp.raise_for_status()
-        return resp.json().get("load_duration", 0) / 1e9
+        return time.perf_counter() - t0
 
     def unload(self, tag: str) -> None:
         self.http.post(f"{self.url}/api/generate", json={"model": tag, "keep_alive": 0}).raise_for_status()

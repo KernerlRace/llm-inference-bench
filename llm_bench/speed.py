@@ -100,8 +100,11 @@ async def run_speed(
 ) -> dict[str, Any]:
     limits = httpx.Limits(max_connections=64, max_keepalive_connections=64)
     async with httpx.AsyncClient(limits=limits, transport=transport) as client:
+        # one batch at the highest concurrency: opens every connection the sweep will reuse and brings the GPU
+        # out of its idle clocks, so neither lands in the first measured request
+        width = max(settings["concurrency"])
         for _ in range(settings.get("warmup_requests", 1)):
-            await stream_chat(client, base_url, model, short_prompt(0, new_nonce()), max_tokens=32)
+            await run_batch(client, base_url, model, [short_prompt(i, new_nonce()) for i in range(width)], 32)
 
         single: list[dict[str, Any]] = []
         for rep in range(settings["single_repeats"]):

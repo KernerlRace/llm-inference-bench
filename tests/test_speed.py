@@ -54,8 +54,8 @@ async def test_run_speed_end_to_end_against_fake_server():
     result = await run_speed(
         "http://fake/v1", "m", SETTINGS, "source text " * 100, FakeMonitor(), log=lambda _: None, transport=transport
     )
-    # warmup + 2 single + concurrency (1 + 4) x 2 repeats
-    assert len(transport.seen) == 1 + 2 + (1 + 4) * 2
+    # warm-up batch at the highest concurrency (4) + 2 single + concurrency (1 + 4) x 2 repeats
+    assert len(transport.seen) == 4 + 2 + (1 + 4) * 2
     assert len(result["single_stream"]) == 2
     summary = result["summary"]
     assert summary["decode_tps"]["n"] == 2
