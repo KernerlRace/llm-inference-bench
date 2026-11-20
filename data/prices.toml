@@ -1,0 +1,45 @@
+# Prices used by the cost model, all looked up on 2026-11-20. Change them here, then rerun `bench report`.
+
+retrieved = "2026-11-20"
+usd_per_gbp = 1.32  # mid-market, mid-November 2026 (exchangerate.guru, therighttrader.com)
+
+[electricity]
+gbp_per_kwh = 0.2632
+source = "Ofgem price cap, 1 Oct - 31 Dec 2026, GB average electricity unit rate, Direct Debit (no VAT on electricity Oct 2026 - Mar 2027)"
+url = "https://www.ofgem.gov.uk/your-energy-supply/your-energy-bill/energy-price-cap-unit-rates-and-standing-charges"
+# NVML measures the GPU board only. The rest of the PC (CPU, motherboard, PSU losses) is an assumption,
+# not a measurement: a wall-socket meter would replace this number.
+rest_of_system_w = 60
+
+[aws_g5_xlarge]
+# 1x NVIDIA A10G 24 GB, 4 vCPU, 16 GiB; on-demand Linux, compute only (no EBS, no data transfer)
+usd_per_hour_us_east_1 = 1.006
+usd_per_hour_eu_west_2 = 1.277
+source = "AWS EC2 on-demand price as listed by aggregators (ec2calc.cloud, daestro.com); the AWS page renders its table in JavaScript"
+url = "https://aws.amazon.com/ec2/pricing/on-demand/"
+# decode is memory-bound: A10G 600 GB/s vs RTX 3060 Ti 448 GB/s, used for the scaled estimate
+a10g_bandwidth_gbs = 600
+local_bandwidth_gbs = 448
+
+# Bedrock on-demand list prices, USD per 1M tokens, US East (N. Virginia). Qwen2.5 is not on Bedrock, so each
+# local size is compared with the closest small model Bedrock sells.
+[[bedrock]]
+model = "Ministral 3B 3.0"
+compare_size = "3b"
+usd_per_m_input = 0.10
+usd_per_m_output = 0.10
+source = "aws.amazon.com/bedrock/pricing"
+
+[[bedrock]]
+model = "Ministral 8B 3.0"
+compare_size = "7b"
+usd_per_m_input = 0.15
+usd_per_m_output = 0.15
+source = "aws.amazon.com/bedrock/pricing"
+
+[[bedrock]]
+model = "Llama 3.1 8B Instruct"
+compare_size = "7b"
+usd_per_m_input = 0.22
+usd_per_m_output = 0.22
+source = "aggregators (models.litellm.ai, aisignals.dev, Oct-Nov 2026); not on the rendered AWS page"

@@ -1,0 +1,46 @@
+[project]
+name = "llm-inference-bench"
+version = "0.1.0"
+description = "Reproducible benchmark of local LLM inference on an 8 GB consumer GPU: speed, quality and cost per quantization"
+readme = "README.md"
+license = "MIT"
+requires-python = ">=3.12"
+dependencies = [
+    "httpx>=0.28",
+    "matplotlib>=3.10",
+    "nvidia-ml-py>=13",
+]
+
+[project.scripts]
+bench = "llm_bench.cli:main"
+
+[dependency-groups]
+dev = [
+    "pytest>=9",
+    "pytest-asyncio>=1.2",
+    "ruff>=0.14",
+]
+# only for scripts/prepare_data.py, which turns the downloaded parquet files into the tracked subsets
+data = [
+    "pyarrow>=21",
+]
+
+[build-system]
+requires = ["uv_build>=0.12,<0.13"]
+build-backend = "uv_build"
+
+[tool.uv.build-backend]
+module-root = ""
+module-name = "llm_bench"
+
+[tool.ruff]
+line-length = 120
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "UP", "B", "SIM"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"

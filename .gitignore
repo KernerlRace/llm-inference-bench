@@ -1,0 +1,12 @@
+__pycache__/
+*.py[cod]
+.venv/
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+# downloaded inputs; the derived fixed subsets in data/ are tracked
+.cache/
+# local llama.cpp binaries
+tools/llama.cpp/
+results/*.log
+results/runs/*.log
