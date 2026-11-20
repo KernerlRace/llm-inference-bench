@@ -28,7 +28,10 @@ BACKENDS = ("ollama", "llamacpp", "openai")
 def git_commit(root: Path) -> str | None:
     try:
         out = subprocess.run(["git", "rev-parse", "--short", "HEAD"], cwd=root, capture_output=True, text=True)
-        dirty = subprocess.run(["git", "status", "--porcelain"], cwd=root, capture_output=True, text=True).stdout
+        # new result files are expected while the grid runs; only code changes make the run "dirty"
+        dirty = subprocess.run(
+            ["git", "status", "--porcelain", "--", ".", ":!results"], cwd=root, capture_output=True, text=True
+        ).stdout
         return out.stdout.strip() + ("-dirty" if dirty.strip() else "") if out.returncode == 0 else None
     except OSError:
         return None
