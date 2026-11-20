@@ -58,6 +58,8 @@ class LlamaServer:
         return f"{self.base}/v1"
 
     def __enter__(self) -> LlamaServer:
+        if self.log_path:
+            self.log_path.parent.mkdir(parents=True, exist_ok=True)
         log = open(self.log_path, "w", encoding="utf-8") if self.log_path else subprocess.DEVNULL  # noqa: SIM115
         t0 = time.perf_counter()
         self.proc = subprocess.Popen(self.cmd, stdout=log, stderr=subprocess.STDOUT)

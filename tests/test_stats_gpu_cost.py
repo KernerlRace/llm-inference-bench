@@ -87,3 +87,14 @@ def test_cost_rows_use_tracked_prices():
     assert r["g5_bandwidth_scaled_gbp"] < r["g5_measured_gbp"]
     assert r["g5_london_measured_gbp"] > r["g5_measured_gbp"]
     assert [b["model"] for b in r["bedrock"]] == ["Ministral 3B 3.0"]
+
+
+def test_window_reports_mean_clock_and_utilisation():
+    from llm_bench.gpu import GpuMonitor, Mark
+
+    mon = GpuMonitor.__new__(GpuMonitor)
+    mon._lock, mon._nvml = __import__("threading").Lock(), None
+    mon.samples = [Sample(t, 1000, 100.0, clock, util) for t, clock, util in [(0.0, 1500, 50), (1.0, 1900, 100)]]
+    w = mon.window(Mark(0.0, None), Mark(1.0, None))
+    assert w["mean_sm_clock_mhz"] == 1700 and w["mean_gpu_util_pct"] == 75
+    assert w["energy_j"] is None  # no NVML: no energy, but the samples still summarise

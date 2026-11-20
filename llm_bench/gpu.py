@@ -1,6 +1,7 @@
 """GPU memory and power through NVML, the library nvidia-smi itself reads.
 
-A background thread samples used memory and power draw every 100 ms. Energy over a window comes from the
+A background thread samples used memory, power draw, SM clock and utilisation every 100 ms. Clock and
+utilisation tell a busy GPU from one waiting on the CPU, which power alone cannot. Energy over a window comes from the
 board's own energy counter where the GPU has one (Volta and newer, so the RTX 3060 Ti does), and from
 integrating the power samples otherwise. Without an NVIDIA GPU every reading is None, so the harness
 still runs against a remote endpoint.
@@ -19,6 +20,8 @@ class Sample:
     t: float  # perf_counter seconds
     mem_used_mib: float
     power_w: float | None
+    sm_clock_mhz: float | None = None
+    util_pct: float | None = None
 
 
 @dataclass
@@ -94,7 +97,12 @@ class GpuMonitor:
             power = n.nvmlDeviceGetPowerUsage(h) / 1000
         except n.NVMLError:
             power = None
-        return Sample(time.perf_counter(), mem, power)
+        try:
+            clock = float(n.nvmlDeviceGetClockInfo(h, n.NVML_CLOCK_SM))
+            util = float(n.nvmlDeviceGetUtilizationRates(h).gpu)
+        except n.NVMLError:
+            clock = util = None
+        return Sample(time.perf_counter(), mem, power, clock, util)
 
     def used_mib(self) -> float | None:
         return self.read().mem_used_mib if self.available else None
@@ -111,6 +119,8 @@ class GpuMonitor:
             inside = [s for s in self.samples if start.t <= s.t <= end.t]
             samples = list(self.samples)
         powers = [s.power_w for s in inside if s.power_w is not None]
+        clocks = [s.sm_clock_mhz for s in inside if s.sm_clock_mhz is not None]
+        utils = [s.util_pct for s in inside if s.util_pct is not None]
         if start.energy_mj is not None and end.energy_mj is not None:
             energy_j, source = (end.energy_mj - start.energy_mj) / 1000, "nvml_energy_counter"
         else:
@@ -121,6 +131,8 @@ class GpuMonitor:
             "peak_mem_used_mib": max((s.mem_used_mib for s in inside), default=None),
             "mean_power_w": sum(powers) / len(powers) if powers else None,
             "max_power_w": max(powers, default=None),
+            "mean_sm_clock_mhz": sum(clocks) / len(clocks) if clocks else None,
+            "mean_gpu_util_pct": sum(utils) / len(utils) if utils else None,
             "energy_j": energy_j if self.available else None,
             "energy_source": source if self.available else None,
         }

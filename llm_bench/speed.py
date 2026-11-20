@@ -137,7 +137,8 @@ async def run_speed(
                 sweep.append(row)
                 log(
                     f"    c={level} #{rep}: {_fmt(row['throughput_tps'], 1)} tok/s total, "
-                    f"{row['n_ok']}/{level} ok, {_fmt(window.get('mean_power_w'), 0)} W"
+                    f"{row['n_ok']}/{level} ok, {_fmt(window.get('mean_power_w'), 0)} W, "
+                    f"{_fmt(window.get('mean_sm_clock_mhz'), 0)} MHz, {_fmt(window.get('mean_gpu_util_pct'), 0)}% busy"
                 )
 
     return {"single_stream": single, "concurrency": sweep, "summary": summarize_speed(single, sweep)}
@@ -161,6 +162,8 @@ def summarize_speed(single: list[dict[str, Any]], sweep: list[dict[str, Any]]) -
             "ttft_p50_s": summarize(r["ttft_s"]["p50"] for r in rows),
             "decode_tps_per_stream": summarize(r["decode_tps_per_stream"]["mean"] for r in rows),
             "mean_power_w": summarize(r["gpu"].get("mean_power_w") for r in rows),
+            "mean_sm_clock_mhz": summarize(r["gpu"].get("mean_sm_clock_mhz") for r in rows),
+            "mean_gpu_util_pct": summarize(r["gpu"].get("mean_gpu_util_pct") for r in rows),
             "energy_j_per_token": summarize(r["energy_j_per_token"] for r in rows),
             "peak_mem_used_mib": max((r["gpu"].get("peak_mem_used_mib") or 0 for r in rows), default=0) or None,
             "failed_requests": sum(r["n_requests"] - r["n_ok"] for r in rows),
