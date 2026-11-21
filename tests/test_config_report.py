@@ -37,6 +37,9 @@ def test_llama_server_context_is_per_slot():
     cmd = server_command(Path("llama-server"), "m.gguf", port=8080, parallel=8, ctx_per_slot=2048, gpu_layers=99)
     assert cmd[cmd.index("-c") + 1] == str(8 * 2048)
     assert cmd[cmd.index("-np") + 1] == "8"
+    assert "-kvu" not in cmd  # llama-server's default with -np set: one KV buffer per slot
+    tuned = server_command(Path("s"), "m.gguf", port=1, parallel=2, ctx_per_slot=64, gpu_layers=0, extra=("-kvu",))
+    assert tuned[-1] == "-kvu"
 
 
 def _run(stamp: str, size: str, quant: str, decode: float, acc: float, ppl: float | None) -> dict:

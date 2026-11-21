@@ -13,7 +13,14 @@ import httpx
 
 
 def server_command(
-    binary: Path, gguf: str, *, port: int, parallel: int, ctx_per_slot: int, gpu_layers: int
+    binary: Path,
+    gguf: str,
+    *,
+    port: int,
+    parallel: int,
+    ctx_per_slot: int,
+    gpu_layers: int,
+    extra: tuple[str, ...] = (),
 ) -> list[str]:
     return [
         str(binary),
@@ -30,6 +37,7 @@ def server_command(
         str(gpu_layers),
         "-fa",
         "on",
+        *extra,
     ]
 
 
@@ -44,9 +52,16 @@ class LlamaServer:
         ctx_per_slot: int = 2048,
         gpu_layers: int = 99,
         log_path: Path | None = None,
+        extra: tuple[str, ...] = (),
     ):
         self.cmd = server_command(
-            binary, gguf, port=port, parallel=parallel, ctx_per_slot=ctx_per_slot, gpu_layers=gpu_layers
+            binary,
+            gguf,
+            port=port,
+            parallel=parallel,
+            ctx_per_slot=ctx_per_slot,
+            gpu_layers=gpu_layers,
+            extra=extra,
         )
         self.base = f"http://127.0.0.1:{port}"
         self.log_path = log_path

@@ -134,7 +134,7 @@ def markdown_tables(rows: list[dict[str, Any]], costs: list[dict[str, Any]], ski
     for r in rows:
         frac = r["gpu_fraction"]
         out.append(
-            f"| {r['label']} | {_f(frac * 100 if frac is not None else None, '.0f')}% "
+            f"| {r['label']} | {'–' if frac is None else f'{frac * 100:.0f}%'} "
             f"| {_pm(r['ttft_s'], r['ttft_s_std'], '.3f')} | {_pm(r['prefill_tps'], r['prefill_tps_std'], '.0f')} "
             f"| {_pm(r['decode_tps'], r['decode_tps_std'], '.1f')} "
             f"| {_f(r['peak_model_mib'] / 1024 if r['peak_model_mib'] else None, '.2f')} |"
@@ -148,18 +148,21 @@ def markdown_tables(rows: list[dict[str, Any]], costs: list[dict[str, Any]], ski
         top = max(levels) if levels else None
         out.append(f"| {r['label']} | " + " | ".join(cells) + f" | {_f(r['power_w'].get(top), '.0f')} |")
     out += ["", "### Quality per quantization (drop measured against F16 of the same size)", ""]
-    out += [
-        "| Model | MMLU acc. (95% CI) | Δ vs F16, pp | Perplexity (WikiText-2) | Δ vs F16 |",
-        "|---|---|---|---|---|",
-    ]
-    for r in rows:
-        ci = r["mmlu_ci95"]
-        acc = "–" if r["mmlu_accuracy"] is None else f"{r['mmlu_accuracy']:.3f} ({ci[0]:.3f}–{ci[1]:.3f})"
-        ppl = "–" if r["ppl"] is None else f"{r['ppl']:.3f} ± {r['ppl_err']:.3f}"
-        out.append(
-            f"| {r['label']} | {acc} | {_f(r['mmlu_delta_pp'], '+.1f')} | {ppl} | "
-            f"{_f(r['ppl_delta_pct'], '+.2f')}{'%' if r['ppl_delta_pct'] is not None else ''} |"
-        )
+    if not any(r["mmlu_accuracy"] is not None or r["ppl"] is not None for r in rows):
+        out += ["Not measured on this backend: it serves the same GGUF files, so quality matches the Ollama tables."]
+    else:
+        out += [
+            "| Model | MMLU acc. (95% CI) | Δ vs F16, pp | Perplexity (WikiText-2) | Δ vs F16 |",
+            "|---|---|---|---|---|",
+        ]
+        for r in rows:
+            ci = r["mmlu_ci95"]
+            acc = "–" if r["mmlu_accuracy"] is None else f"{r['mmlu_accuracy']:.3f} ({ci[0]:.3f}–{ci[1]:.3f})"
+            ppl = "–" if r["ppl"] is None else f"{r['ppl']:.3f} ± {r['ppl_err']:.3f}"
+            out.append(
+                f"| {r['label']} | {acc} | {_f(r['mmlu_delta_pp'], '+.1f')} | {ppl} | "
+                f"{_f(r['ppl_delta_pct'], '+.2f')}{'%' if r['ppl_delta_pct'] is not None else ''} |"
+            )
     if costs:
         out += ["", "### Cost per 1M output tokens, GBP", ""]
         out += [

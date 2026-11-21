@@ -80,6 +80,7 @@ class Runner:
         *,
         pull: bool = False,
         llama_server: Path | None = None,
+        llama_extra: tuple[str, ...] = (),
         log: Callable[[str], None] = print,
     ):
         if backend not in BACKENDS:
@@ -89,6 +90,7 @@ class Runner:
         self.results_dir = results_dir
         self.pull = pull
         self.llama_server = llama_server
+        self.llama_extra = llama_extra
         self.log = log
         self.monitor = GpuMonitor()
         # Ollama's model store is also where llama-server and llama-perplexity find the GGUF files
@@ -148,6 +150,7 @@ class Runner:
                 parallel=int(settings.get("OLLAMA_NUM_PARALLEL", 8)),
                 ctx_per_slot=int(settings.get("OLLAMA_CONTEXT_LENGTH", 2048)),
                 log_path=self.results_dir / f"llama-server__{safe_name(cell.tag)}.log",
+                extra=self.llama_extra,
             )
             with server:
                 info["load_s"] = server.load_s

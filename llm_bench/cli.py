@@ -48,6 +48,7 @@ def cmd_run(args: argparse.Namespace) -> int:
         Path(args.results) / "runs",
         pull=args.pull,
         llama_server=Path(args.llama_server) if args.llama_server else None,
+        llama_extra=tuple(args.llama_arg),
     )
     failed = 0
     for cell in cfg.select(args.only):
@@ -92,6 +93,9 @@ def main(argv: list[str] | None = None) -> int:
     run.add_argument("--pull", action="store_true", help="download missing models through Ollama")
     run.add_argument("--resume", action="store_true", help="skip phases that already have a good saved result")
     run.add_argument("--llama-server", default="tools/llama.cpp/llama-server.exe")
+    run.add_argument(
+        "--llama-arg", action="append", default=[], help="extra llama-server flag, repeatable, e.g. --llama-arg=-kvu"
+    )
     run.set_defaults(func=cmd_run)
 
     report = sub.add_parser("report", help="tables and charts from results/runs")

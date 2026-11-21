@@ -1,0 +1,31 @@
+# A/B experiment: llama-server decode speed at 2 and 4 concurrent streams, with one KV buffer per slot (the
+# default when -np is set, and what Ollama 0.40 launches) against one unified buffer (-kvu).
+# Run twice into separate result folders, once plain and once with --llama-arg=-kvu (see results/kv_unified/).
+
+[backend]
+kind = "ollama"
+base_url = "http://127.0.0.1:11434/v1"
+server_settings = { OLLAMA_NUM_PARALLEL = "8", OLLAMA_CONTEXT_LENGTH = "2048", OLLAMA_FLASH_ATTENTION = "1" }
+
+[grid]
+family = "qwen2.5"
+sizes = ["1.5b", "3b"]
+quants = ["q4_K_M"]
+tag_template = "qwen2.5:{size}-instruct-{quant}"
+
+[speed]
+warmup_requests = 1
+single_repeats = 1
+single_max_tokens = 64
+long_prompt_chars = 4200
+concurrency = [1, 2, 4, 8]
+concurrency_repeats = 6
+concurrency_max_tokens = 256
+
+[quality]
+mmlu_file = "data/mmlu_subset.jsonl"
+mmlu_max_tokens = 4
+perplexity_text = "data/wikitext2_test.txt"
+perplexity_ctx = 512
+perplexity_chunks = 64
+llama_perplexity = "tools/llama.cpp/llama-perplexity.exe"
