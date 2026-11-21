@@ -288,6 +288,7 @@ def chart_concurrency(rows: list[dict[str, Any]], path: Path) -> Path:
     top = max((t["mean"] or 0 for r in rows for t in r["throughput"].values()), default=1)
     for ax, size in zip(axes, sizes, strict=True):
         _style(ax, f"Qwen2.5 {size.upper()}", "Total output tok/s" if ax is axes[0] else None, "Concurrent requests")
+        placed: list[float] = []  # end labels already drawn on this panel, to keep near-equal values apart
         for quant in QUANT_ORDER:
             row = next((r for r in rows if r["size"] == size and r["quant"] == quant and r["throughput"]), None)
             if row is None:
@@ -308,10 +309,12 @@ def chart_concurrency(rows: list[dict[str, Any]], path: Path) -> Path:
                 linestyle="--" if offload else "-",
                 label=QUANT_NAME[quant] + (" (CPU offload)" if offload else ""),
             )
+            nudge = 9 * sum(abs(means[-1] - y) < top * 0.04 for y in placed)
+            placed.append(means[-1])
             ax.annotate(
                 f"{means[-1]:.0f}",
                 (levels[-1], means[-1]),
-                xytext=(6, 0),
+                xytext=(6, -nudge),
                 textcoords="offset points",
                 va="center",
                 fontsize=8,

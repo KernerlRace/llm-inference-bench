@@ -9,4 +9,4 @@ __pycache__/
 # local llama.cpp binaries
 tools/llama.cpp/
 results/*.log
-results/runs/*.log
+# llama-server logs stay: they are the evidence for the KV-slot finding (python -m llm_bench.slots)
