@@ -1,0 +1,999 @@
+{
+  "environment": {
+    "timestamp_utc": "2026-11-21T16:06:36+00:00",
+    "backend": "llamacpp",
+    "base_url": "http://127.0.0.1:11434/v1",
+    "platform": "Windows-11-10.0.26300-SP0",
+    "python": "3.14.0",
+    "harness_commit": "c7dca49",
+    "gpu": {
+      "available": true,
+      "name": "NVIDIA GeForce RTX 3060 Ti",
+      "driver": "621.14",
+      "memory_total_mib": 8192.0,
+      "energy_counter": true,
+      "power_limit_w": 220.0
+    }
+  },
+  "cell": {
+    "family": "qwen2.5",
+    "size": "7b",
+    "quant": "q8_0",
+    "tag": "qwen2.5:7b-instruct-q8_0"
+  },
+  "label": "7b Q8_0",
+  "load": {
+    "vram_baseline_mib": 884.08984375,
+    "load_s": 16.194809700000405,
+    "vram_after_load_mib": 8087.2265625,
+    "server_command": [
+      "tools\\llama.cpp\\llama-server.exe",
+      "-m",
+      "C:\\Users\\bitre\\.ollama\\models\\blobs\\sha256-3603045b543e1c0dfb27f126a3642e7f805e480b84c4781e3d848ace971cba7a",
+      "--port",
+      "8080",
+      "-np",
+      "8",
+      "-c",
+      "16384",
+      "-ngl",
+      "99",
+      "-fa",
+      "on"
+    ]
+  },
+  "model_details": {
+    "parameter_size": "7.6B",
+    "quantization_level": "Q8_0",
+    "format": "gguf"
+  },
+  "speed": {
+    "single_stream": [
+      {
+        "model": "qwen2.5:7b-instruct-q8_0",
+        "ok": true,
+        "error": null,
+        "prompt_tokens": 1041,
+        "completion_tokens": 256,
+        "usage_from_server": true,
+        "n_chunks": 256,
+        "ttft_s": 2.2723923999983526,
+        "prefill_tps": 458.10749939172246,
+        "decode_tps": 35.56956838462435,
+        "e2e_s": 9.443474299998343,
+        "t_send": 10515.2810191,
+        "t_done": 10524.7244934,
+        "text_head": "The text provides a comprehensive overview of the film \"The Hustler,\" directed by Robert Rossen and released in 1961. Th",
+        "repeat": 0,
+        "gpu": {
+          "duration_s": 9.444377899999381,
+          "n_samples": 87,
+          "peak_mem_used_mib": 8097.1640625,
+          "mean_power_w": 150.04744827586208,
+          "max_power_w": 181.115,
+          "mean_sm_clock_mhz": 1850.5172413793102,
+          "mean_gpu_util_pct": 96.0919540229885,
+          "energy_j": 1415.171,
+          "energy_source": "nvml_energy_counter"
+        },
+        "energy_j_per_token": 5.52801171875
+      },
+      {
+        "model": "qwen2.5:7b-instruct-q8_0",
+        "ok": true,
+        "error": null,
+        "prompt_tokens": 1040,
+        "completion_tokens": 256,
+        "usage_from_server": true,
+        "n_chunks": 256,
+        "ttft_s": 2.2363689000012528,
+        "prefill_tps": 465.0395558619231,
+        "decode_tps": 35.708119312176876,
+        "e2e_s": 9.379186300000583,
+        "t_send": 10524.7265904,
+        "t_done": 10534.1057767,
+        "text_head": "The text provides a comprehensive overview of the film \"The Hustler,\" directed by Robert Rossen and released in 1961. Th",
+        "repeat": 1,
+        "gpu": {
+          "duration_s": 9.382375400000456,
+          "n_samples": 86,
+          "peak_mem_used_mib": 8097.1015625,
+          "mean_power_w": 147.3331976744186,
+          "max_power_w": 170.227,
+          "mean_sm_clock_mhz": 1815.5232558139535,
+          "mean_gpu_util_pct": 97.90697674418605,
+          "energy_j": 1378.563,
+          "energy_source": "nvml_energy_counter"
+        },
+        "energy_j_per_token": 5.38501171875
+      },
+      {
+        "model": "qwen2.5:7b-instruct-q8_0",
+        "ok": true,
+        "error": null,
+        "prompt_tokens": 1040,
+        "completion_tokens": 256,
+        "usage_from_server": true,
+        "n_chunks": 256,
+        "ttft_s": 2.226894999999786,
+        "prefill_tps": 467.01797794691714,
+        "decode_tps": 35.641792106206175,
+        "e2e_s": 9.382808799999111,
+        "t_send": 10534.1100774,
+        "t_done": 10543.4928862,
+        "text_head": "The text provides a comprehensive overview of the film \"The Hustler,\" directed by Robert Rossen and released in 1961. Th",
+        "repeat": 2,
+        "gpu": {
+          "duration_s": 9.38376000000062,
+          "n_samples": 86,
+          "peak_mem_used_mib": 8097.1015625,
+          "mean_power_w": 145.23808139534884,
+          "max_power_w": 164.856,
+          "mean_sm_clock_mhz": 1798.4302325581396,
+          "mean_gpu_util_pct": 97.09302325581395,
+          "energy_j": 1364.735,
+          "energy_source": "nvml_energy_counter"
+        },
+        "energy_j_per_token": 5.33099609375
+      },
+      {
+        "model": "qwen2.5:7b-instruct-q8_0",
+        "ok": true,
+        "error": null,
+        "prompt_tokens": 1041,
+        "completion_tokens": 256,
+        "usage_from_server": true,
+        "n_chunks": 256,
+        "ttft_s": 2.232278800000131,
+        "prefill_tps": 466.3395987991907,
+        "decode_tps": 35.63648487918659,
+        "e2e_s": 9.389411999998629,
+        "t_send": 10543.4949147,
+        "t_done": 10552.8843267,
+        "text_head": "The text provides a comprehensive overview of the film \"The Hustler,\" directed by Robert Rossen and released in 1961. Th",
+        "repeat": 3,
+        "gpu": {
+          "duration_s": 9.390358900000138,
+          "n_samples": 87,
+          "peak_mem_used_mib": 8097.1015625,
+          "mean_power_w": 145.71062068965517,
+          "max_power_w": 167.348,
+          "mean_sm_clock_mhz": 1792.9310344827586,
+          "mean_gpu_util_pct": 98.05747126436782,
+          "energy_j": 1365.55,
+          "energy_source": "nvml_energy_counter"
+        },
+        "energy_j_per_token": 5.3341796875
+      },
+      {
+        "model": "qwen2.5:7b-instruct-q8_0",
+        "ok": true,
+        "error": null,
+        "prompt_tokens": 1041,
+        "completion_tokens": 256,
+        "usage_from_server": true,
+        "n_chunks": 256,
+        "ttft_s": 2.242169899998771,
+        "prefill_tps": 464.2823900189591,
+        "decode_tps": 35.683477479423,
+        "e2e_s": 9.38970530000006,
+        "t_send": 10552.8863569,
+        "t_done": 10562.2760622,
+        "text_head": "The text provides a comprehensive overview of the film \"The Hustler,\" directed by Robert Rossen and released in 1961. Th",
+        "repeat": 4,
+        "gpu": {
+          "duration_s": 9.393335299999308,
+          "n_samples": 86,
+          "peak_mem_used_mib": 8097.1015625,
+          "mean_power_w": 143.33858139534885,
+          "max_power_w": 162.629,
+          "mean_sm_clock_mhz": 1787.2674418604652,
+          "mean_gpu_util_pct": 98.05813953488372,
+          "energy_j": 1343.285,
+          "energy_source": "nvml_energy_counter"
+        },
+        "energy_j_per_token": 5.24720703125
+      }
+    ],
+    "concurrency": [
+      {
+        "concurrency": 1,
+        "repeat": 0,
+        "n_requests": 1,
+        "n_ok": 1,
+        "wall_s": 6.236154500000339,
+        "completion_tokens": 256,
+        "throughput_tps": 41.05093932486536,
+        "ttft_s": {
+          "n": 1,
+          "mean": 0.13993430000118678,
+          "std": 0.0,
+          "min": 0.13993430000118678,
+          "p50": 0.13993430000118678,
+          "p95": 0.13993430000118678,
+          "max": 0.13993430000118678
+        },
+        "decode_tps_per_stream": {
+          "n": 1,
+          "mean": 41.840951320812,
+          "std": 0.0,
+          "min": 41.840951320812,
+          "p50": 41.840951320812,
+          "p95": 41.840951320812,
+          "max": 41.840951320812
+        },
+        "errors": [],
+        "gpu": {
+          "duration_s": 6.237769400000616,
+          "n_samples": 57,
+          "peak_mem_used_mib": 8097.1015625,
+          "mean_power_w": 146.77198245614036,
+          "max_power_w": 148.49,
+          "mean_sm_clock_mhz": 1626.3157894736842,
+          "mean_gpu_util_pct": 94.66666666666667,
+          "energy_j": 908.649,
+          "energy_source": "nvml_energy_counter"
+        },
+        "energy_j_per_token": 3.54941015625
+      },
+      {
+        "concurrency": 1,
+        "repeat": 1,
+        "n_requests": 1,
+        "n_ok": 1,
+        "wall_s": 6.213900000000649,
+        "completion_tokens": 256,
+        "throughput_tps": 41.19795941356849,
+        "ttft_s": {
+          "n": 1,
+          "mean": 0.11641520000011951,
+          "std": 0.0,
+          "min": 0.11641520000011951,
+          "p50": 0.11641520000011951,
+          "p95": 0.11641520000011951,
+          "max": 0.11641520000011951
+        },
+        "decode_tps_per_stream": {
+          "n": 1,
+          "mean": 41.83159319100229,
+          "std": 0.0,
+          "min": 41.83159319100229,
+          "p50": 41.83159319100229,
+          "p95": 41.83159319100229,
+          "max": 41.83159319100229
+        },
+        "errors": [],
+        "gpu": {
+          "duration_s": 6.215294700001323,
+          "n_samples": 57,
+          "peak_mem_used_mib": 8097.0390625,
+          "mean_power_w": 145.82608771929824,
+          "max_power_w": 150.352,
+          "mean_sm_clock_mhz": 1570.7894736842106,
+          "mean_gpu_util_pct": 96.63157894736842,
+          "energy_j": 917.255,
+          "energy_source": "nvml_energy_counter"
+        },
+        "energy_j_per_token": 3.58302734375
+      },
+      {
+        "concurrency": 1,
+        "repeat": 2,
+        "n_requests": 1,
+        "n_ok": 1,
+        "wall_s": 6.198395999999775,
+        "completion_tokens": 256,
+        "throughput_tps": 41.30100755098727,
+        "ttft_s": {
+          "n": 1,
+          "mean": 0.11526820000108273,
+          "std": 0.0,
+          "min": 0.11526820000108273,
+          "p50": 0.11526820000108273,
+          "p95": 0.11526820000108273,
+          "max": 0.11526820000108273
+        },
+        "decode_tps_per_stream": {
+          "n": 1,
+          "mean": 41.929323734601134,
+          "std": 0.0,
+          "min": 41.929323734601134,
+          "p50": 41.929323734601134,
+          "p95": 41.929323734601134,
+          "max": 41.929323734601134
+        },
+        "errors": [],
+        "gpu": {
+          "duration_s": 6.199293100000432,
+          "n_samples": 57,
+          "peak_mem_used_mib": 8097.0390625,
+          "mean_power_w": 144.76668421052634,
+          "max_power_w": 146.392,
+          "mean_sm_clock_mhz": 1596.3157894736842,
+          "mean_gpu_util_pct": 96.28070175438596,
+          "energy_j": 898.401,
+          "energy_source": "nvml_energy_counter"
+        },
+        "energy_j_per_token": 3.50937890625
+      },
+      {
+        "concurrency": 2,
+        "repeat": 0,
+        "n_requests": 2,
+        "n_ok": 2,
+        "wall_s": 8.328330300000744,
+        "completion_tokens": 512,
+        "throughput_tps": 61.476908522702836,
+        "ttft_s": {
+          "n": 2,
+          "mean": 0.2201142500007336,
+          "std": 0.0012145973173811925,
+          "min": 0.21925540000120236,
+          "p50": 0.2201142500007336,
+          "p95": 0.2208872150003117,
+          "max": 0.22097310000026482
+        },
+        "decode_tps_per_stream": {
+          "n": 2,
+          "mean": 31.46120128778261,
+          "std": 0.0017047352953351415,
+          "min": 31.45999585789515,
+          "p50": 31.46120128778261,
+          "p95": 31.462286174681324,
+          "max": 31.46240671767007
+        },
+        "errors": [],
+        "gpu": {
+          "duration_s": 8.331904999999097,
+          "n_samples": 77,
+          "peak_mem_used_mib": 8099.1015625,
+          "mean_power_w": 145.66136363636363,
+          "max_power_w": 150.335,
+          "mean_sm_clock_mhz": 1723.2467532467533,
+          "mean_gpu_util_pct": 96.74025974025975,
+          "energy_j": 1204.488,
+          "energy_source": "nvml_energy_counter"
+        },
+        "energy_j_per_token": 2.352515625
+      },
+      {
+        "concurrency": 2,
+        "repeat": 1,
+        "n_requests": 2,
+        "n_ok": 2,
+        "wall_s": 8.702227100000528,
+        "completion_tokens": 512,
+        "throughput_tps": 58.83551349745503,
+        "ttft_s": {
+          "n": 2,
+          "mean": 0.23692389999905572,
+          "std": 0.0007836157349743663,
+          "min": 0.23636979999901087,
+          "p50": 0.23692389999905572,
+          "p95": 0.2374225899990961,
+          "max": 0.23747799999910058
+        },
+        "decode_tps_per_stream": {
+          "n": 2,
+          "mean": 30.134004890460567,
+          "std": 0.0014403053023047804,
+          "min": 30.132986440814328,
+          "p50": 30.134004890460567,
+          "p95": 30.13492149514218,
+          "max": 30.135023340106805
+        },
+        "errors": [],
+        "gpu": {
+          "duration_s": 8.703127599999789,
+          "n_samples": 80,
+          "peak_mem_used_mib": 8105.0390625,
+          "mean_power_w": 144.3465,
+          "max_power_w": 147.789,
+          "mean_sm_clock_mhz": 1739.625,
+          "mean_gpu_util_pct": 95.6,
+          "energy_j": 1255.693,
+          "energy_source": "nvml_energy_counter"
+        },
+        "energy_j_per_token": 2.452525390625
+      },
+      {
+        "concurrency": 2,
+        "repeat": 2,
+        "n_requests": 2,
+        "n_ok": 2,
+        "wall_s": 8.347413299999971,
+        "completion_tokens": 512,
+        "throughput_tps": 61.336366320810036,
+        "ttft_s": {
+          "n": 2,
+          "mean": 0.19523634999950445,
+          "std": 0.001336926790780334,
+          "min": 0.1942909999997937,
+          "p50": 0.19523634999950445,
+          "p95": 0.1960871649992441,
+          "max": 0.1961816999992152
+        },
+        "decode_tps_per_stream": {
+          "n": 2,
+          "mean": 31.291861155887,
+          "std": 0.0017124994531103586,
+          "min": 31.290650235910924,
+          "p50": 31.291861155887,
+          "p95": 31.292950983865463,
+          "max": 31.29307207586307
+        },
+        "errors": [],
+        "gpu": {
+          "duration_s": 8.348824200000308,
+          "n_samples": 77,
+          "peak_mem_used_mib": 8090.4140625,
+          "mean_power_w": 144.92785714285714,
+          "max_power_w": 151.76,
+          "mean_sm_clock_mhz": 1720.1298701298701,
+          "mean_gpu_util_pct": 96.6103896103896,
+          "energy_j": 1215.342,
+          "energy_source": "nvml_energy_counter"
+        },
+        "energy_j_per_token": 2.37371484375
+      },
+      {
+        "concurrency": 4,
+        "repeat": 0,
+        "n_requests": 4,
+        "n_ok": 4,
+        "wall_s": 22.948522499998944,
+        "completion_tokens": 1024,
+        "throughput_tps": 44.621609081806774,
+        "ttft_s": {
+          "n": 4,
+          "mean": 0.463070124999831,
+          "std": 0.002092728315480275,
+          "min": 0.4613515000000916,
+          "p50": 0.4624194999996689,
+          "p95": 0.4655890149998413,
+          "max": 0.46608999999989464
+        },
+        "decode_tps_per_stream": {
+          "n": 4,
+          "mean": 11.343854768578412,
+          "std": 0.0003880614222848311,
+          "min": 11.343447150813542,
+          "p50": 11.343813985802267,
+          "p95": 11.34428645026903,
+          "max": 11.344343951895572
+        },
+        "errors": [],
+        "gpu": {
+          "duration_s": 22.94993969999996,
+          "n_samples": 211,
+          "peak_mem_used_mib": 8092.0390625,
+          "mean_power_w": 143.8102559241706,
+          "max_power_w": 146.756,
+          "mean_sm_clock_mhz": 1704.5260663507108,
+          "mean_gpu_util_pct": 94.25118483412322,
+          "energy_j": 3287.356,
+          "energy_source": "nvml_energy_counter"
+        },
+        "energy_j_per_token": 3.21030859375
+      },
+      {
+        "concurrency": 4,
+        "repeat": 1,
+        "n_requests": 4,
+        "n_ok": 4,
+        "wall_s": 18.96545380000134,
+        "completion_tokens": 1024,
+        "throughput_tps": 53.99290788390877,
+        "ttft_s": {
+          "n": 4,
+          "mean": 0.46261087499988207,
+          "std": 0.002316320066316522,
+          "min": 0.46000889999959327,
+          "p50": 0.46251459999984945,
+          "p95": 0.4651015900000857,
+          "max": 0.4654054000002361
+        },
+        "decode_tps_per_stream": {
+          "n": 4,
+          "mean": 13.785951507606825,
+          "std": 0.0007668368818360541,
+          "min": 13.785108793537852,
+          "p50": 13.78602164766161,
+          "p95": 13.786637807948194,
+          "max": 13.786653941566232
+        },
+        "errors": [],
+        "gpu": {
+          "duration_s": 18.97028979999959,
+          "n_samples": 174,
+          "peak_mem_used_mib": 8092.0390625,
+          "mean_power_w": 144.04425862068965,
+          "max_power_w": 150.693,
+          "mean_sm_clock_mhz": 1780.1724137931035,
+          "mean_gpu_util_pct": 92.5,
+          "energy_j": 2733.229,
+          "energy_source": "nvml_energy_counter"
+        },
+        "energy_j_per_token": 2.6691689453125
+      },
+      {
+        "concurrency": 4,
+        "repeat": 2,
+        "n_requests": 4,
+        "n_ok": 4,
+        "wall_s": 22.870450599999458,
+        "completion_tokens": 1024,
+        "throughput_tps": 44.77393200114843,
+        "ttft_s": {
+          "n": 4,
+          "mean": 0.42410257500023363,
+          "std": 0.002136139504555624,
+          "min": 0.4216692999998486,
+          "p50": 0.42394715000045835,
+          "p95": 0.42645799000019907,
+          "max": 0.4268467000001692
+        },
+        "decode_tps_per_stream": {
+          "n": 4,
+          "mean": 11.364303362825801,
+          "std": 0.0005133046131449747,
+          "min": 11.363816341369755,
+          "p50": 11.364226129130763,
+          "p95": 11.364875259003613,
+          "max": 11.364944851671922
+        },
+        "errors": [],
+        "gpu": {
+          "duration_s": 22.872065400000793,
+          "n_samples": 210,
+          "peak_mem_used_mib": 8092.0390625,
+          "mean_power_w": 142.2597,
+          "max_power_w": 146.778,
+          "mean_sm_clock_mhz": 1688.5,
+          "mean_gpu_util_pct": 94.6952380952381,
+          "energy_j": 3255.333,
+          "energy_source": "nvml_energy_counter"
+        },
+        "energy_j_per_token": 3.1790361328125
+      },
+      {
+        "concurrency": 8,
+        "repeat": 0,
+        "n_requests": 8,
+        "n_ok": 8,
+        "wall_s": 11.967924200000198,
+        "completion_tokens": 2048,
+        "throughput_tps": 171.1240784763632,
+        "ttft_s": {
+          "n": 8,
+          "mean": 0.8879282375000912,
+          "std": 0.005250627781654902,
+          "min": 0.8807181000011042,
+          "p50": 0.8885398000002169,
+          "p95": 0.8938434749996305,
+          "max": 0.8941120999988925
+        },
+        "decode_tps_per_stream": {
+          "n": 8,
+          "mean": 23.046877088556116,
+          "std": 0.0027267618300107458,
+          "min": 23.043271767225487,
+          "p50": 23.046961615247717,
+          "p95": 23.05060739851658,
+          "max": 23.051123133431243
+        },
+        "errors": [],
+        "gpu": {
+          "duration_s": 11.971851000000242,
+          "n_samples": 110,
+          "peak_mem_used_mib": 8090.3515625,
+          "mean_power_w": 148.82489999999999,
+          "max_power_w": 153.066,
+          "mean_sm_clock_mhz": 1901.0454545454545,
+          "mean_gpu_util_pct": 92.32727272727273,
+          "energy_j": 1783.436,
+          "energy_source": "nvml_energy_counter"
+        },
+        "energy_j_per_token": 0.870818359375
+      },
+      {
+        "concurrency": 8,
+        "repeat": 1,
+        "n_requests": 8,
+        "n_ok": 8,
+        "wall_s": 12.059712300000683,
+        "completion_tokens": 2048,
+        "throughput_tps": 169.8216299902846,
+        "ttft_s": {
+          "n": 8,
+          "mean": 0.9038445125001999,
+          "std": 0.003491567216474445,
+          "min": 0.9000859999996464,
+          "p50": 0.9030337000003783,
+          "p95": 0.9091287850000299,
+          "max": 0.9095925000001444
+        },
+        "decode_tps_per_stream": {
+          "n": 8,
+          "mean": 22.8865553743123,
+          "std": 0.001820756843514695,
+          "min": 22.883910853544286,
+          "p50": 22.886266807375407,
+          "p95": 22.889158951086724,
+          "max": 22.88982640032541
+        },
+        "errors": [],
+        "gpu": {
+          "duration_s": 12.060563499999262,
+          "n_samples": 111,
+          "peak_mem_used_mib": 8090.2890625,
+          "mean_power_w": 148.60634234234234,
+          "max_power_w": 157.85,
+          "mean_sm_clock_mhz": 1899.7297297297298,
+          "mean_gpu_util_pct": 89.06306306306307,
+          "energy_j": 1782.642,
+          "energy_source": "nvml_energy_counter"
+        },
+        "energy_j_per_token": 0.8704306640625
+      },
+      {
+        "concurrency": 8,
+        "repeat": 2,
+        "n_requests": 8,
+        "n_ok": 8,
+        "wall_s": 11.96038160000171,
+        "completion_tokens": 2048,
+        "throughput_tps": 171.23199480522487,
+        "ttft_s": {
+          "n": 8,
+          "mean": 0.8659890999999789,
+          "std": 0.0032739976215727367,
+          "min": 0.8608419000011054,
+          "p50": 0.8660390999993979,
+          "p95": 0.8702431749997231,
+          "max": 0.870651799999905
+        },
+        "decode_tps_per_stream": {
+          "n": 8,
+          "mean": 23.010939621578576,
+          "std": 0.0016327292075958403,
+          "min": 23.008810750367896,
+          "p50": 23.0105518068237,
+          "p95": 23.013412578922797,
+          "max": 23.013804022605132
+        },
+        "errors": [],
+        "gpu": {
+          "duration_s": 11.961252400000376,
+          "n_samples": 110,
+          "peak_mem_used_mib": 8090.2890625,
+          "mean_power_w": 147.66357272727274,
+          "max_power_w": 153.826,
+          "mean_sm_clock_mhz": 1896.1363636363637,
+          "mean_gpu_util_pct": 91.98181818181818,
+          "energy_j": 1769.104,
+          "energy_source": "nvml_energy_counter"
+        },
+        "energy_j_per_token": 0.8638203125
+      }
+    ],
+    "summary": {
+      "ttft_s": {
+        "n": 5,
+        "mean": 2.2420209999996588,
+        "std": 0.01787523902154412,
+        "min": 2.226894999999786,
+        "p50": 2.2363689000012528,
+        "p95": 2.2663478999984363,
+        "max": 2.2723923999983526
+      },
+      "prefill_tps": {
+        "n": 5,
+        "mean": 464.1574044037425,
+        "std": 3.5475349409513464,
+        "min": 458.10749939172246,
+        "p50": 465.0395558619231,
+        "p95": 466.88230211737186,
+        "max": 467.01797794691714
+      },
+      "decode_tps": {
+        "n": 5,
+        "mean": 35.6478884323234,
+        "std": 0.052904572697534416,
+        "min": 35.56956838462435,
+        "p50": 35.641792106206175,
+        "p95": 35.7031909456261,
+        "max": 35.708119312176876
+      },
+      "prompt_tokens": {
+        "n": 5,
+        "mean": 1040.6,
+        "std": 0.5477225575051661,
+        "min": 1040.0,
+        "p50": 1041.0,
+        "p95": 1041.0,
+        "max": 1041.0
+      },
+      "energy_j_per_token_single": {
+        "n": 5,
+        "mean": 5.36508125,
+        "std": 0.10362745427629286,
+        "min": 5.24720703125,
+        "p50": 5.3341796875,
+        "p95": 5.49941171875,
+        "max": 5.52801171875
+      },
+      "peak_mem_used_mib": 8105.0390625,
+      "concurrency": {
+        "1": {
+          "throughput_tps": {
+            "n": 3,
+            "mean": 41.18330209647371,
+            "std": 0.1256767963358892,
+            "min": 41.05093932486536,
+            "p50": 41.19795941356849,
+            "p95": 41.2907027372454,
+            "max": 41.30100755098727
+          },
+          "ttft_p50_s": {
+            "n": 3,
+            "mean": 0.123872566667463,
+            "std": 0.013921686697817463,
+            "min": 0.11526820000108273,
+            "p50": 0.11641520000011951,
+            "p95": 0.13758239000108005,
+            "max": 0.13993430000118678
+          },
+          "decode_tps_per_stream": {
+            "n": 3,
+            "mean": 41.86728941547181,
+            "std": 0.053926674389980764,
+            "min": 41.83159319100229,
+            "p50": 41.840951320812,
+            "p95": 41.92048649322222,
+            "max": 41.929323734601134
+          },
+          "mean_power_w": {
+            "n": 3,
+            "mean": 145.78825146198832,
+            "std": 1.0031844049032523,
+            "min": 144.76668421052634,
+            "p50": 145.82608771929824,
+            "p95": 146.67739298245615,
+            "max": 146.77198245614036
+          },
+          "mean_sm_clock_mhz": {
+            "n": 3,
+            "mean": 1597.8070175438597,
+            "std": 27.793178248556675,
+            "min": 1570.7894736842106,
+            "p50": 1596.3157894736842,
+            "p95": 1623.3157894736842,
+            "max": 1626.3157894736842
+          },
+          "mean_gpu_util_pct": {
+            "n": 3,
+            "mean": 95.85964912280701,
+            "std": 1.0479427735486346,
+            "min": 94.66666666666667,
+            "p50": 96.28070175438596,
+            "p95": 96.59649122807018,
+            "max": 96.63157894736842
+          },
+          "energy_j_per_token": {
+            "n": 3,
+            "mean": 3.5472721354166663,
+            "std": 0.03687073956894116,
+            "min": 3.50937890625,
+            "p50": 3.54941015625,
+            "p95": 3.579665625,
+            "max": 3.58302734375
+          },
+          "peak_mem_used_mib": 8097.1015625,
+          "failed_requests": 0
+        },
+        "2": {
+          "throughput_tps": {
+            "n": 3,
+            "mean": 60.54959611365597,
+            "std": 1.4861014228510456,
+            "min": 58.83551349745503,
+            "p50": 61.336366320810036,
+            "p95": 61.462854302513556,
+            "max": 61.476908522702836
+          },
+          "ttft_p50_s": {
+            "n": 3,
+            "mean": 0.21742483333309792,
+            "std": 0.020973499415938894,
+            "min": 0.19523634999950445,
+            "p50": 0.2201142500007336,
+            "p95": 0.2352429349992235,
+            "max": 0.23692389999905572
+          },
+          "decode_tps_per_stream": {
+            "n": 3,
+            "mean": 30.962355778043392,
+            "std": 0.7223523480871692,
+            "min": 30.134004890460567,
+            "p50": 31.291861155887,
+            "p95": 31.44426727459305,
+            "max": 31.46120128778261
+          },
+          "mean_power_w": {
+            "n": 3,
+            "mean": 144.9785735930736,
+            "std": 0.6588973473157802,
+            "min": 144.3465,
+            "p50": 144.92785714285714,
+            "p95": 145.58801298701297,
+            "max": 145.66136363636363
+          },
+          "mean_sm_clock_mhz": {
+            "n": 3,
+            "mean": 1727.6672077922078,
+            "std": 10.472360572221977,
+            "min": 1720.1298701298701,
+            "p50": 1723.2467532467533,
+            "p95": 1737.9871753246753,
+            "max": 1739.625
+          },
+          "mean_gpu_util_pct": {
+            "n": 3,
+            "mean": 96.3168831168831,
+            "std": 0.6242256123487442,
+            "min": 95.6,
+            "p50": 96.6103896103896,
+            "p95": 96.72727272727273,
+            "max": 96.74025974025975
+          },
+          "energy_j_per_token": {
+            "n": 3,
+            "mean": 2.3929186197916668,
+            "std": 0.05269797971256314,
+            "min": 2.352515625,
+            "p50": 2.37371484375,
+            "p95": 2.4446443359375,
+            "max": 2.452525390625
+          },
+          "peak_mem_used_mib": 8105.0390625,
+          "failed_requests": 0
+        },
+        "4": {
+          "throughput_tps": {
+            "n": 3,
+            "mean": 47.79614965562132,
+            "std": 5.367090456925923,
+            "min": 44.621609081806774,
+            "p50": 44.77393200114843,
+            "p95": 53.07101029563273,
+            "max": 53.99290788390877
+          },
+          "ttft_p50_s": {
+            "n": 3,
+            "mean": 0.4496270833333256,
+            "std": 0.022239525466787445,
+            "min": 0.42394715000045835,
+            "p50": 0.4624194999996689,
+            "p95": 0.4625050899998314,
+            "max": 0.46251459999984945
+          },
+          "decode_tps_per_stream": {
+            "n": 3,
+            "mean": 12.164703213003678,
+            "std": 1.404079435365706,
+            "min": 11.343854768578412,
+            "p50": 11.364303362825801,
+            "p95": 13.543786693128723,
+            "max": 13.785951507606825
+          },
+          "mean_power_w": {
+            "n": 3,
+            "mean": 143.37140484828674,
+            "std": 0.9698479611633647,
+            "min": 142.2597,
+            "p50": 143.8102559241706,
+            "p95": 144.02085835103773,
+            "max": 144.04425862068965
+          },
+          "mean_sm_clock_mhz": {
+            "n": 3,
+            "mean": 1724.3994933812712,
+            "std": 48.96093023133609,
+            "min": 1688.5,
+            "p50": 1704.5260663507108,
+            "p95": 1772.6077790488641,
+            "max": 1780.1724137931035
+          },
+          "mean_gpu_util_pct": {
+            "n": 3,
+            "mean": 93.81547430978712,
+            "std": 1.160668048780135,
+            "min": 92.5,
+            "p50": 94.25118483412322,
+            "p95": 94.65083276912661,
+            "max": 94.6952380952381
+          },
+          "energy_j_per_token": {
+            "n": 3,
+            "mean": 3.0195045572916666,
+            "std": 0.30380219299551625,
+            "min": 2.6691689453125,
+            "p50": 3.1790361328125,
+            "p95": 3.2071813476562503,
+            "max": 3.21030859375
+          },
+          "peak_mem_used_mib": 8092.0390625,
+          "failed_requests": 0
+        },
+        "8": {
+          "throughput_tps": {
+            "n": 3,
+            "mean": 170.72590109062423,
+            "std": 0.784978439634372,
+            "min": 169.8216299902846,
+            "p50": 171.1240784763632,
+            "p95": 171.2212031723387,
+            "max": 171.23199480522487
+          },
+          "ttft_p50_s": {
+            "n": 3,
+            "mean": 0.8858708666666644,
+            "std": 0.01864115101495469,
+            "min": 0.8660390999993979,
+            "p50": 0.8885398000002169,
+            "p95": 0.9015843100003622,
+            "max": 0.9030337000003783
+          },
+          "decode_tps_per_stream": {
+            "n": 3,
+            "mean": 22.98145736148233,
+            "std": 0.0841288640111452,
+            "min": 22.8865553743123,
+            "p50": 23.010939621578576,
+            "p95": 23.043283341858363,
+            "max": 23.046877088556116
+          },
+          "mean_power_w": {
+            "n": 3,
+            "mean": 148.36493835653835,
+            "std": 0.6171524705180778,
+            "min": 147.66357272727274,
+            "p50": 148.60634234234234,
+            "p95": 148.80304423423422,
+            "max": 148.82489999999999
+          },
+          "mean_sm_clock_mhz": {
+            "n": 3,
+            "mean": 1898.970515970516,
+            "std": 2.5410819619925764,
+            "min": 1896.1363636363637,
+            "p50": 1899.7297297297298,
+            "p95": 1900.913882063882,
+            "max": 1901.0454545454545
+          },
+          "mean_gpu_util_pct": {
+            "n": 3,
+            "mean": 91.12405132405132,
+            "std": 1.7932063935008582,
+            "min": 89.06306306306307,
+            "p50": 91.98181818181818,
+            "p95": 92.29272727272728,
+            "max": 92.32727272727273
+          },
+          "energy_j_per_token": {
+            "n": 3,
+            "mean": 0.8683564453125,
+            "std": 0.003933186060093376,
+            "min": 0.8638203125,
+            "p50": 0.8704306640625,
+            "p95": 0.8707795898437499,
+            "max": 0.870818359375
+          },
+          "peak_mem_used_mib": 8090.3515625,
+          "failed_requests": 0
+        }
+      }
+    }
+  }
+}

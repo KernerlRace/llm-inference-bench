@@ -1,0 +1,2801 @@
+{
+  "environment": {
+    "timestamp_utc": "2026-11-21T15:36:45+00:00",
+    "backend": "ollama",
+    "base_url": "http://127.0.0.1:11434/v1",
+    "platform": "Windows-11-10.0.26300-SP0",
+    "python": "3.14.0",
+    "harness_commit": "c7dca49",
+    "gpu": {
+      "available": true,
+      "name": "NVIDIA GeForce RTX 3060 Ti",
+      "driver": "621.14",
+      "memory_total_mib": 8192.0,
+      "energy_counter": true,
+      "power_limit_w": 220.0
+    },
+    "ollama_version": "0.40.16",
+    "server_settings": {
+      "OLLAMA_NUM_PARALLEL": "8",
+      "OLLAMA_CONTEXT_LENGTH": "2048",
+      "OLLAMA_FLASH_ATTENTION": "1"
+    }
+  },
+  "cell": {
+    "family": "qwen2.5",
+    "size": "3b",
+    "quant": "fp16",
+    "tag": "qwen2.5:3b-instruct-fp16"
+  },
+  "label": "3b F16",
+  "load": {
+    "vram_baseline_mib": 1706.328125,
+    "load_s": 11.10577480000029,
+    "placement": {
+      "size_bytes": 7544074402,
+      "size_vram_bytes": 6385146265,
+      "gpu_fraction": 0.8463790154703726,
+      "context_length": 2048
+    },
+    "vram_after_load_mib": 7937.18359375
+  },
+  "model_details": {
+    "parameter_size": "3.1B",
+    "quantization_level": "F16",
+    "format": "gguf"
+  },
+  "speed": {
+    "single_stream": [
+      {
+        "model": "qwen2.5:3b-instruct-fp16",
+        "ok": true,
+        "error": null,
+        "prompt_tokens": 1039,
+        "completion_tokens": 256,
+        "usage_from_server": true,
+        "n_chunks": 256,
+        "ttft_s": 0.3895838999997068,
+        "prefill_tps": 2666.947992462681,
+        "decode_tps": 33.76777540662815,
+        "e2e_s": 7.9425468999997975,
+        "t_send": 8718.4634642,
+        "t_done": 8726.4060111,
+        "text_head": "The summary of the provided text is as follows:\n\nThe text discusses the film \"The Hustler,\" directed by Peter Rossen and",
+        "repeat": 0,
+        "gpu": {
+          "duration_s": 7.946730399999069,
+          "n_samples": 74,
+          "peak_mem_used_mib": 7965.18359375,
+          "mean_power_w": 141.95979729729729,
+          "max_power_w": 148.729,
+          "mean_sm_clock_mhz": 1919.1891891891892,
+          "mean_gpu_util_pct": 52.87837837837838,
+          "energy_j": 1142.906,
+          "energy_source": "nvml_energy_counter"
+        },
+        "energy_j_per_token": 4.4644765625
+      },
+      {
+        "model": "qwen2.5:3b-instruct-fp16",
+        "ok": true,
+        "error": null,
+        "prompt_tokens": 1039,
+        "completion_tokens": 256,
+        "usage_from_server": true,
+        "n_chunks": 256,
+        "ttft_s": 0.38019859999985783,
+        "prefill_tps": 2732.782287994718,
+        "decode_tps": 33.83633140922005,
+        "e2e_s": 7.917876299999989,
+        "t_send": 8726.411275,
+        "t_done": 8734.3291513,
+        "text_head": "The summary of the provided text is as follows:\n\nThe text discusses the film \"The Hustler,\" directed by Peter Rossen and",
+        "repeat": 1,
+        "gpu": {
+          "duration_s": 7.918816499999593,
+          "n_samples": 73,
+          "peak_mem_used_mib": 7965.18359375,
+          "mean_power_w": 144.9434520547945,
+          "max_power_w": 147.877,
+          "mean_sm_clock_mhz": 1915.890410958904,
+          "mean_gpu_util_pct": 52.863013698630134,
+          "energy_j": 1142.93,
+          "energy_source": "nvml_energy_counter"
+        },
+        "energy_j_per_token": 4.4645703125
+      },
+      {
+        "model": "qwen2.5:3b-instruct-fp16",
+        "ok": true,
+        "error": null,
+        "prompt_tokens": 1040,
+        "completion_tokens": 256,
+        "usage_from_server": true,
+        "n_chunks": 256,
+        "ttft_s": 0.3892749000006006,
+        "prefill_tps": 2671.6338505215604,
+        "decode_tps": 33.72245698489457,
+        "e2e_s": 7.952376400000503,
+        "t_send": 8734.3311354,
+        "t_done": 8742.2835118,
+        "text_head": "The summary of the provided text is as follows:\n\nThe text discusses the film \"The Hustler,\" directed by Peter Rossen and",
+        "repeat": 2,
+        "gpu": {
+          "duration_s": 7.954572800001188,
+          "n_samples": 73,
+          "peak_mem_used_mib": 7965.18359375,
+          "mean_power_w": 145.4074109589041,
+          "max_power_w": 148.438,
+          "mean_sm_clock_mhz": 1918.972602739726,
+          "mean_gpu_util_pct": 50.45205479452055,
+          "energy_j": 1160.615,
+          "energy_source": "nvml_energy_counter"
+        },
+        "energy_j_per_token": 4.53365234375
+      },
+      {
+        "model": "qwen2.5:3b-instruct-fp16",
+        "ok": true,
+        "error": null,
+        "prompt_tokens": 1037,
+        "completion_tokens": 256,
+        "usage_from_server": true,
+        "n_chunks": 256,
+        "ttft_s": 0.3460456000011618,
+        "prefill_tps": 2996.7148838087187,
+        "decode_tps": 33.59264262635687,
+        "e2e_s": 7.938418300000194,
+        "t_send": 8742.286756,
+        "t_done": 8750.2251743,
+        "text_head": "The summary of the provided text is as follows:\n\nThe text discusses the film \"The Hustler,\" directed by Peter Rossen and",
+        "repeat": 3,
+        "gpu": {
+          "duration_s": 7.939369499999884,
+          "n_samples": 73,
+          "peak_mem_used_mib": 7965.18359375,
+          "mean_power_w": 145.96861643835618,
+          "max_power_w": 150.437,
+          "mean_sm_clock_mhz": 1916.9178082191781,
+          "mean_gpu_util_pct": 50.76712328767123,
+          "energy_j": 1153.009,
+          "energy_source": "nvml_energy_counter"
+        },
+        "energy_j_per_token": 4.50394140625
+      },
+      {
+        "model": "qwen2.5:3b-instruct-fp16",
+        "ok": true,
+        "error": null,
+        "prompt_tokens": 1039,
+        "completion_tokens": 256,
+        "usage_from_server": true,
+        "n_chunks": 256,
+        "ttft_s": 0.3580385000004753,
+        "prefill_tps": 2901.9225586036714,
+        "decode_tps": 33.760026082336246,
+        "e2e_s": 7.912741099999039,
+        "t_send": 8750.2272032,
+        "t_done": 8758.1399443,
+        "text_head": "The summary of the provided text is as follows:\n\nThe text discusses the film \"The Hustler,\" directed by Peter Rossen and",
+        "repeat": 4,
+        "gpu": {
+          "duration_s": 7.913657099999909,
+          "n_samples": 73,
+          "peak_mem_used_mib": 7965.18359375,
+          "mean_power_w": 146.89635616438358,
+          "max_power_w": 150.353,
+          "mean_sm_clock_mhz": 1918.7671232876712,
+          "mean_gpu_util_pct": 51.821917808219176,
+          "energy_j": 1156.016,
+          "energy_source": "nvml_energy_counter"
+        },
+        "energy_j_per_token": 4.5156875
+      }
+    ],
+    "concurrency": [
+      {
+        "concurrency": 1,
+        "repeat": 0,
+        "n_requests": 1,
+        "n_ok": 1,
+        "wall_s": 7.520247499998732,
+        "completion_tokens": 256,
+        "throughput_tps": 34.041432811891255,
+        "ttft_s": {
+          "n": 1,
+          "mean": 0.11385680000057619,
+          "std": 0.0,
+          "min": 0.11385680000057619,
+          "p50": 0.11385680000057619,
+          "p95": 0.11385680000057619,
+          "max": 0.11385680000057619
+        },
+        "decode_tps_per_stream": {
+          "n": 1,
+          "mean": 34.43669494265582,
+          "std": 0.0,
+          "min": 34.43669494265582,
+          "p50": 34.43669494265582,
+          "p95": 34.43669494265582,
+          "max": 34.43669494265582
+        },
+        "errors": [],
+        "gpu": {
+          "duration_s": 7.52115749999939,
+          "n_samples": 69,
+          "peak_mem_used_mib": 7965.18359375,
+          "mean_power_w": 147.17633333333333,
+          "max_power_w": 149.362,
+          "mean_sm_clock_mhz": 1920.0,
+          "mean_gpu_util_pct": 50.82608695652174,
+          "energy_j": 1103.38,
+          "energy_source": "nvml_energy_counter"
+        },
+        "energy_j_per_token": 4.310078125
+      },
+      {
+        "concurrency": 1,
+        "repeat": 1,
+        "n_requests": 1,
+        "n_ok": 1,
+        "wall_s": 7.472081399999297,
+        "completion_tokens": 256,
+        "throughput_tps": 34.26086873197394,
+        "ttft_s": {
+          "n": 1,
+          "mean": 0.09482249999928172,
+          "std": 0.0,
+          "min": 0.09482249999928172,
+          "p50": 0.09482249999928172,
+          "p95": 0.09482249999928172,
+          "max": 0.09482249999928172
+        },
+        "decode_tps_per_stream": {
+          "n": 1,
+          "mean": 34.57268875271234,
+          "std": 0.0,
+          "min": 34.57268875271234,
+          "p50": 34.57268875271234,
+          "p95": 34.57268875271234,
+          "max": 34.57268875271234
+        },
+        "errors": [],
+        "gpu": {
+          "duration_s": 7.472999199999322,
+          "n_samples": 69,
+          "peak_mem_used_mib": 7965.18359375,
+          "mean_power_w": 148.36285507246376,
+          "max_power_w": 149.557,
+          "mean_sm_clock_mhz": 1920.0,
+          "mean_gpu_util_pct": 51.11594202898551,
+          "energy_j": 1108.067,
+          "energy_source": "nvml_energy_counter"
+        },
+        "energy_j_per_token": 4.32838671875
+      },
+      {
+        "concurrency": 1,
+        "repeat": 2,
+        "n_requests": 1,
+        "n_ok": 1,
+        "wall_s": 7.50100620000012,
+        "completion_tokens": 256,
+        "throughput_tps": 34.12875461961302,
+        "ttft_s": {
+          "n": 1,
+          "mean": 0.09622610000042187,
+          "std": 0.0,
+          "min": 0.09622610000042187,
+          "p50": 0.09622610000042187,
+          "p95": 0.09622610000042187,
+          "max": 0.09622610000042187
+        },
+        "decode_tps_per_stream": {
+          "n": 1,
+          "mean": 34.44596688113775,
+          "std": 0.0,
+          "min": 34.44596688113775,
+          "p50": 34.44596688113775,
+          "p95": 34.44596688113775,
+          "max": 34.44596688113775
+        },
+        "errors": [],
+        "gpu": {
+          "duration_s": 7.501896600000691,
+          "n_samples": 69,
+          "peak_mem_used_mib": 7965.18359375,
+          "mean_power_w": 148.2814927536232,
+          "max_power_w": 149.686,
+          "mean_sm_clock_mhz": 1920.0,
+          "mean_gpu_util_pct": 50.82608695652174,
+          "energy_j": 1108.295,
+          "energy_source": "nvml_energy_counter"
+        },
+        "energy_j_per_token": 4.32927734375
+      },
+      {
+        "concurrency": 2,
+        "repeat": 0,
+        "n_requests": 2,
+        "n_ok": 2,
+        "wall_s": 13.471394899999723,
+        "completion_tokens": 512,
+        "throughput_tps": 38.00645766831544,
+        "ttft_s": {
+          "n": 2,
+          "mean": 0.1753794000005655,
+          "std": 0.0008220823435165517,
+          "min": 0.17479810000077123,
+          "p50": 0.1753794000005655,
+          "p95": 0.17590257000038037,
+          "max": 0.1759607000003598
+        },
+        "decode_tps_per_stream": {
+          "n": 2,
+          "mean": 19.183247518582835,
+          "std": 0.0006007352534432617,
+          "min": 19.182822734611428,
+          "p50": 19.183247518582835,
+          "p95": 19.1836298241571,
+          "max": 19.183672302554243
+        },
+        "errors": [],
+        "gpu": {
+          "duration_s": 13.472344499999963,
+          "n_samples": 124,
+          "peak_mem_used_mib": 7967.18359375,
+          "mean_power_w": 147.48137903225805,
+          "max_power_w": 153.255,
+          "mean_sm_clock_mhz": 1872.8225806451612,
+          "mean_gpu_util_pct": 60.12903225806452,
+          "energy_j": 1990.94,
+          "energy_source": "nvml_energy_counter"
+        },
+        "energy_j_per_token": 3.8885546875
+      },
+      {
+        "concurrency": 2,
+        "repeat": 1,
+        "n_requests": 2,
+        "n_ok": 2,
+        "wall_s": 13.229459700000007,
+        "completion_tokens": 512,
+        "throughput_tps": 38.70150494505832,
+        "ttft_s": {
+          "n": 2,
+          "mean": 0.1723583500006498,
+          "std": 0.0008153648306798198,
+          "min": 0.17178179999973509,
+          "p50": 0.1723583500006498,
+          "p95": 0.17287724500147306,
+          "max": 0.17293490000156453
+        },
+        "decode_tps_per_stream": {
+          "n": 2,
+          "mean": 19.535054667513208,
+          "std": 7.809629556777431e-05,
+          "min": 19.534999445093025,
+          "p50": 19.535054667513208,
+          "p95": 19.53510436769137,
+          "max": 19.535109889933388
+        },
+        "errors": [],
+        "gpu": {
+          "duration_s": 13.230392800000118,
+          "n_samples": 122,
+          "peak_mem_used_mib": 7967.18359375,
+          "mean_power_w": 147.4115163934426,
+          "max_power_w": 155.904,
+          "mean_sm_clock_mhz": 1853.360655737705,
+          "mean_gpu_util_pct": 61.63934426229508,
+          "energy_j": 1945.708,
+          "energy_source": "nvml_energy_counter"
+        },
+        "energy_j_per_token": 3.8002109375
+      },
+      {
+        "concurrency": 2,
+        "repeat": 2,
+        "n_requests": 2,
+        "n_ok": 2,
+        "wall_s": 13.179619000000457,
+        "completion_tokens": 512,
+        "throughput_tps": 38.84786047305178,
+        "ttft_s": {
+          "n": 2,
+          "mean": 0.17743324999992183,
+          "std": 0.0006962880462311173,
+          "min": 0.17694090000077267,
+          "p50": 0.17743324999992183,
+          "p95": 0.17787636499915607,
+          "max": 0.17792559999907098
+        },
+        "decode_tps_per_stream": {
+          "n": 2,
+          "mean": 19.61714571786778,
+          "std": 0.0006555366404167143,
+          "min": 19.616682183464025,
+          "p50": 19.61714571786778,
+          "p95": 19.61756289883116,
+          "max": 19.617609252271535
+        },
+        "errors": [],
+        "gpu": {
+          "duration_s": 13.180564700000104,
+          "n_samples": 122,
+          "peak_mem_used_mib": 7967.18359375,
+          "mean_power_w": 147.23634426229506,
+          "max_power_w": 154.509,
+          "mean_sm_clock_mhz": 1836.516393442623,
+          "mean_gpu_util_pct": 62.459016393442624,
+          "energy_j": 1934.283,
+          "energy_source": "nvml_energy_counter"
+        },
+        "energy_j_per_token": 3.777896484375
+      },
+      {
+        "concurrency": 4,
+        "repeat": 0,
+        "n_requests": 4,
+        "n_ok": 4,
+        "wall_s": 14.788704300000973,
+        "completion_tokens": 1024,
+        "throughput_tps": 69.24203630198575,
+        "ttft_s": {
+          "n": 4,
+          "mean": 0.25669809999999416,
+          "std": 0.0022670442492562786,
+          "min": 0.2539720999993733,
+          "p50": 0.2566580000002432,
+          "p95": 0.25911244000017175,
+          "max": 0.2595043000001169
+        },
+        "decode_tps_per_stream": {
+          "n": 4,
+          "mean": 17.5548341702304,
+          "std": 0.0008695718940954965,
+          "min": 17.55406878635631,
+          "p50": 17.554602439643503,
+          "p95": 17.555871011116487,
+          "max": 17.55606301527829
+        },
+        "errors": [],
+        "gpu": {
+          "duration_s": 14.789595399999598,
+          "n_samples": 136,
+          "peak_mem_used_mib": 7967.30859375,
+          "mean_power_w": 145.86087500000002,
+          "max_power_w": 153.445,
+          "mean_sm_clock_mhz": 1907.9779411764705,
+          "mean_gpu_util_pct": 58.029411764705884,
+          "energy_j": 2154.114,
+          "energy_source": "nvml_energy_counter"
+        },
+        "energy_j_per_token": 2.103626953125
+      },
+      {
+        "concurrency": 4,
+        "repeat": 1,
+        "n_requests": 4,
+        "n_ok": 4,
+        "wall_s": 14.749709600000642,
+        "completion_tokens": 1024,
+        "throughput_tps": 69.4250956642533,
+        "ttft_s": {
+          "n": 4,
+          "mean": 0.26211579999971946,
+          "std": 0.002170299153852232,
+          "min": 0.260013600000093,
+          "p50": 0.26198734999979933,
+          "p95": 0.26431687499916734,
+          "max": 0.26447489999918616
+        },
+        "decode_tps_per_stream": {
+          "n": 4,
+          "mean": 17.61006438944435,
+          "std": 0.0010357120708493629,
+          "min": 17.60855214922811,
+          "p50": 17.610441659710027,
+          "p95": 17.610793574703493,
+          "max": 17.61082208912923
+        },
+        "errors": [],
+        "gpu": {
+          "duration_s": 14.750606800000241,
+          "n_samples": 136,
+          "peak_mem_used_mib": 7967.30859375,
+          "mean_power_w": 146.06065441176472,
+          "max_power_w": 149.169,
+          "mean_sm_clock_mhz": 1908.1985294117646,
+          "mean_gpu_util_pct": 57.02205882352941,
+          "energy_j": 2157.981,
+          "energy_source": "nvml_energy_counter"
+        },
+        "energy_j_per_token": 2.1074033203125
+      },
+      {
+        "concurrency": 4,
+        "repeat": 2,
+        "n_requests": 4,
+        "n_ok": 4,
+        "wall_s": 14.65911050000068,
+        "completion_tokens": 1024,
+        "throughput_tps": 69.85417021039254,
+        "ttft_s": {
+          "n": 4,
+          "mean": 0.27063377500007846,
+          "std": 0.0019936755723538447,
+          "min": 0.2680646999997407,
+          "p50": 0.2710729500004163,
+          "p95": 0.2722897299996475,
+          "max": 0.2723244999997405
+        },
+        "decode_tps_per_stream": {
+          "n": 4,
+          "mean": 17.729941981475335,
+          "std": 0.0009115053525838173,
+          "min": 17.728865206000318,
+          "p50": 17.72992093025779,
+          "p95": 17.730919927432822,
+          "max": 17.731060859385437
+        },
+        "errors": [],
+        "gpu": {
+          "duration_s": 14.660022099998969,
+          "n_samples": 135,
+          "peak_mem_used_mib": 7967.30859375,
+          "mean_power_w": 146.98466666666667,
+          "max_power_w": 149.261,
+          "mean_sm_clock_mhz": 1903.7777777777778,
+          "mean_gpu_util_pct": 58.51851851851852,
+          "energy_j": 2141.013,
+          "energy_source": "nvml_energy_counter"
+        },
+        "energy_j_per_token": 2.0908330078125
+      },
+      {
+        "concurrency": 8,
+        "repeat": 0,
+        "n_requests": 8,
+        "n_ok": 8,
+        "wall_s": 10.16192670000055,
+        "completion_tokens": 2048,
+        "throughput_tps": 201.5365845927514,
+        "ttft_s": {
+          "n": 8,
+          "mean": 0.3653435124997486,
+          "std": 0.003228739340194442,
+          "min": 0.3600077999999485,
+          "p50": 0.36546644999998534,
+          "p95": 0.3694696099995781,
+          "max": 0.37087219999921217
+        },
+        "decode_tps_per_stream": {
+          "n": 8,
+          "mean": 26.06187860792311,
+          "std": 0.002307046575645701,
+          "min": 26.05826151071585,
+          "p50": 26.06171864827646,
+          "p95": 26.065034630654942,
+          "max": 26.06581081604072
+        },
+        "errors": [],
+        "gpu": {
+          "duration_s": 10.16452180000124,
+          "n_samples": 93,
+          "peak_mem_used_mib": 7967.30859375,
+          "mean_power_w": 132.82162365591398,
+          "max_power_w": 145.314,
+          "mean_sm_clock_mhz": 1918.225806451613,
+          "mean_gpu_util_pct": 45.225806451612904,
+          "energy_j": 1337.379,
+          "energy_source": "nvml_energy_counter"
+        },
+        "energy_j_per_token": 0.65301708984375
+      },
+      {
+        "concurrency": 8,
+        "repeat": 1,
+        "n_requests": 8,
+        "n_ok": 8,
+        "wall_s": 10.244651099999828,
+        "completion_tokens": 2048,
+        "throughput_tps": 199.90919944555597,
+        "ttft_s": {
+          "n": 8,
+          "mean": 0.42908571249995475,
+          "std": 0.003308949597120451,
+          "min": 0.4238225999997667,
+          "p50": 0.428711900000053,
+          "p95": 0.4333825250008886,
+          "max": 0.43357170000126644
+        },
+        "decode_tps_per_stream": {
+          "n": 8,
+          "mean": 26.01775245058046,
+          "std": 0.002754331734883666,
+          "min": 26.013871514428615,
+          "p50": 26.017153237755004,
+          "p95": 26.021751688382388,
+          "max": 26.022759771028838
+        },
+        "errors": [],
+        "gpu": {
+          "duration_s": 10.245600599999307,
+          "n_samples": 95,
+          "peak_mem_used_mib": 7967.30859375,
+          "mean_power_w": 131.13791578947368,
+          "max_power_w": 131.895,
+          "mean_sm_clock_mhz": 1919.6842105263158,
+          "mean_gpu_util_pct": 42.33684210526316,
+          "energy_j": 1347.668,
+          "energy_source": "nvml_energy_counter"
+        },
+        "energy_j_per_token": 0.658041015625
+      },
+      {
+        "concurrency": 8,
+        "repeat": 2,
+        "n_requests": 8,
+        "n_ok": 8,
+        "wall_s": 10.269568499999878,
+        "completion_tokens": 2048,
+        "throughput_tps": 199.4241530206478,
+        "ttft_s": {
+          "n": 8,
+          "mean": 0.41679015000045183,
+          "std": 0.0033743468697795425,
+          "min": 0.4100822000000335,
+          "p50": 0.4164239500005351,
+          "p95": 0.4206179300000258,
+          "max": 0.4210806999999477
+        },
+        "decode_tps_per_stream": {
+          "n": 8,
+          "mean": 25.91377938428126,
+          "std": 0.0024838303907659467,
+          "min": 25.910323395280678,
+          "p50": 25.91341129350568,
+          "p95": 25.91751510397942,
+          "max": 25.9182995839142
+        },
+        "errors": [],
+        "gpu": {
+          "duration_s": 10.27043230000163,
+          "n_samples": 95,
+          "peak_mem_used_mib": 7967.30859375,
+          "mean_power_w": 130.93044210526315,
+          "max_power_w": 137.702,
+          "mean_sm_clock_mhz": 1919.5263157894738,
+          "mean_gpu_util_pct": 41.357894736842105,
+          "energy_j": 1330.877,
+          "energy_source": "nvml_energy_counter"
+        },
+        "energy_j_per_token": 0.64984228515625
+      }
+    ],
+    "summary": {
+      "ttft_s": {
+        "n": 5,
+        "mean": 0.37262830000036046,
+        "std": 0.019630418412964753,
+        "min": 0.3460456000011618,
+        "p50": 0.38019859999985783,
+        "p95": 0.3895220999998855,
+        "max": 0.3895838999997068
+      },
+      "prefill_tps": {
+        "n": 5,
+        "mean": 2794.00031467827,
+        "std": 147.98977852646993,
+        "min": 2666.947992462681,
+        "p50": 2732.782287994718,
+        "p95": 2977.7564187677094,
+        "max": 2996.7148838087187
+      },
+      "decode_tps": {
+        "n": 5,
+        "mean": 33.735846501887174,
+        "std": 0.08998326622564631,
+        "min": 33.59264262635687,
+        "p50": 33.760026082336246,
+        "p95": 33.82262020870167,
+        "max": 33.83633140922005
+      },
+      "prompt_tokens": {
+        "n": 5,
+        "mean": 1038.8,
+        "std": 1.0954451150103321,
+        "min": 1037.0,
+        "p50": 1039.0,
+        "p95": 1039.8,
+        "max": 1040.0
+      },
+      "energy_j_per_token_single": {
+        "n": 5,
+        "mean": 4.496465625000001,
+        "std": 0.03101947337684286,
+        "min": 4.4644765625,
+        "p50": 4.50394140625,
+        "p95": 4.530059375,
+        "max": 4.53365234375
+      },
+      "peak_mem_used_mib": 7967.30859375,
+      "concurrency": {
+        "1": {
+          "throughput_tps": {
+            "n": 3,
+            "mean": 34.143685387826075,
+            "std": 0.11047726750426037,
+            "min": 34.041432811891255,
+            "p50": 34.12875461961302,
+            "p95": 34.24765732073785,
+            "max": 34.26086873197394
+          },
+          "ttft_p50_s": {
+            "n": 3,
+            "mean": 0.1016351333334266,
+            "std": 0.010607515040431798,
+            "min": 0.09482249999928172,
+            "p50": 0.09622610000042187,
+            "p95": 0.11209373000056075,
+            "max": 0.11385680000057619
+          },
+          "decode_tps_per_stream": {
+            "n": 3,
+            "mean": 34.485116858835305,
+            "std": 0.07598104802324906,
+            "min": 34.43669494265582,
+            "p50": 34.44596688113775,
+            "p95": 34.56001656555488,
+            "max": 34.57268875271234
+          },
+          "mean_power_w": {
+            "n": 3,
+            "mean": 147.9402270531401,
+            "std": 0.6628010018866481,
+            "min": 147.17633333333333,
+            "p50": 148.2814927536232,
+            "p95": 148.3547188405797,
+            "max": 148.36285507246376
+          },
+          "mean_sm_clock_mhz": {
+            "n": 3,
+            "mean": 1920.0,
+            "std": 0.0,
+            "min": 1920.0,
+            "p50": 1920.0,
+            "p95": 1920.0,
+            "max": 1920.0
+          },
+          "mean_gpu_util_pct": {
+            "n": 3,
+            "mean": 50.92270531400967,
+            "std": 0.1673479041129337,
+            "min": 50.82608695652174,
+            "p50": 50.82608695652174,
+            "p95": 51.08695652173913,
+            "max": 51.11594202898551
+          },
+          "energy_j_per_token": {
+            "n": 3,
+            "mean": 4.322580729166667,
+            "std": 0.010836726278443874,
+            "min": 4.310078125,
+            "p50": 4.32838671875,
+            "p95": 4.32918828125,
+            "max": 4.32927734375
+          },
+          "peak_mem_used_mib": 7965.18359375,
+          "failed_requests": 0
+        },
+        "2": {
+          "throughput_tps": {
+            "n": 3,
+            "mean": 38.518607695475175,
+            "std": 0.44953111447746563,
+            "min": 38.00645766831544,
+            "p50": 38.70150494505832,
+            "p95": 38.833224920252434,
+            "max": 38.84786047305178
+          },
+          "ttft_p50_s": {
+            "n": 3,
+            "mean": 0.17505700000037905,
+            "std": 0.0025527649364449835,
+            "min": 0.1723583500006498,
+            "p50": 0.1753794000005655,
+            "p95": 0.1772278649999862,
+            "max": 0.17743324999992183
+          },
+          "decode_tps_per_stream": {
+            "n": 3,
+            "mean": 19.445149301321276,
+            "std": 0.23049759866050326,
+            "min": 19.183247518582835,
+            "p50": 19.535054667513208,
+            "p95": 19.60893661283232,
+            "max": 19.61714571786778
+          },
+          "mean_power_w": {
+            "n": 3,
+            "mean": 147.37641322933192,
+            "std": 0.1262326571083744,
+            "min": 147.23634426229506,
+            "p50": 147.4115163934426,
+            "p95": 147.4743927683765,
+            "max": 147.48137903225805
+          },
+          "mean_sm_clock_mhz": {
+            "n": 3,
+            "mean": 1854.2332099418297,
+            "std": 18.168814502487212,
+            "min": 1836.516393442623,
+            "p50": 1853.360655737705,
+            "p95": 1870.8763881544155,
+            "max": 1872.8225806451612
+          },
+          "mean_gpu_util_pct": {
+            "n": 3,
+            "mean": 61.40913097126741,
+            "std": 1.1819285669205046,
+            "min": 60.12903225806452,
+            "p50": 61.63934426229508,
+            "p95": 62.37704918032787,
+            "max": 62.459016393442624
+          },
+          "energy_j_per_token": {
+            "n": 3,
+            "mean": 3.822220703125,
+            "std": 0.05852035386823994,
+            "min": 3.777896484375,
+            "p50": 3.8002109375,
+            "p95": 3.8797203125,
+            "max": 3.8885546875
+          },
+          "peak_mem_used_mib": 7967.18359375,
+          "failed_requests": 0
+        },
+        "4": {
+          "throughput_tps": {
+            "n": 3,
+            "mean": 69.50710072554386,
+            "std": 0.3141983497940342,
+            "min": 69.24203630198575,
+            "p50": 69.4250956642533,
+            "p95": 69.81126275577861,
+            "max": 69.85417021039254
+          },
+          "ttft_p50_s": {
+            "n": 3,
+            "mean": 0.26323943333348626,
+            "std": 0.007288585622927484,
+            "min": 0.2566580000002432,
+            "p50": 0.26198734999979933,
+            "p95": 0.27016439000035464,
+            "max": 0.2710729500004163
+          },
+          "decode_tps_per_stream": {
+            "n": 3,
+            "mean": 17.631613513716697,
+            "std": 0.08952072361987845,
+            "min": 17.5548341702304,
+            "p50": 17.61006438944435,
+            "p95": 17.717954222272237,
+            "max": 17.729941981475335
+          },
+          "mean_power_w": {
+            "n": 3,
+            "mean": 146.30206535947715,
+            "std": 0.5995301174869424,
+            "min": 145.86087500000002,
+            "p50": 146.06065441176472,
+            "p95": 146.89226544117648,
+            "max": 146.98466666666667
+          },
+          "mean_sm_clock_mhz": {
+            "n": 3,
+            "mean": 1906.6514161220045,
+            "std": 2.4910866689949045,
+            "min": 1903.7777777777778,
+            "p50": 1907.9779411764705,
+            "p95": 1908.1764705882351,
+            "max": 1908.1985294117646
+          },
+          "mean_gpu_util_pct": {
+            "n": 3,
+            "mean": 57.8566630355846,
+            "std": 0.7630396432961296,
+            "min": 57.02205882352941,
+            "p50": 58.029411764705884,
+            "p95": 58.469607843137254,
+            "max": 58.51851851851852
+          },
+          "energy_j_per_token": {
+            "n": 3,
+            "mean": 2.10062109375,
+            "std": 0.008684480814857209,
+            "min": 2.0908330078125,
+            "p50": 2.103626953125,
+            "p95": 2.10702568359375,
+            "max": 2.1074033203125
+          },
+          "peak_mem_used_mib": 7967.30859375,
+          "failed_requests": 0
+        },
+        "8": {
+          "throughput_tps": {
+            "n": 3,
+            "mean": 200.28997901965172,
+            "std": 1.1064974467848752,
+            "min": 199.4241530206478,
+            "p50": 199.90919944555597,
+            "p95": 201.37384607803187,
+            "max": 201.5365845927514
+          },
+          "ttft_p50_s": {
+            "n": 3,
+            "mean": 0.40353410000019113,
+            "std": 0.03353517423842151,
+            "min": 0.36546644999998534,
+            "p50": 0.4164239500005351,
+            "p95": 0.4274831050001012,
+            "max": 0.428711900000053
+          },
+          "decode_tps_per_stream": {
+            "n": 3,
+            "mean": 25.99780348092828,
+            "std": 0.07603825388228938,
+            "min": 25.91377938428126,
+            "p50": 26.01775245058046,
+            "p95": 26.057465992188845,
+            "max": 26.06187860792311
+          },
+          "mean_power_w": {
+            "n": 3,
+            "mean": 131.62999385021695,
+            "std": 1.0371824949251465,
+            "min": 130.93044210526315,
+            "p50": 131.13791578947368,
+            "p95": 132.65325286926995,
+            "max": 132.82162365591398
+          },
+          "mean_sm_clock_mhz": {
+            "n": 3,
+            "mean": 1919.1454442558008,
+            "std": 0.8003330276511672,
+            "min": 1918.225806451613,
+            "p50": 1919.5263157894738,
+            "p95": 1919.6684210526316,
+            "max": 1919.6842105263158
+          },
+          "mean_gpu_util_pct": {
+            "n": 3,
+            "mean": 42.97351443123939,
+            "std": 2.011019392326509,
+            "min": 41.357894736842105,
+            "p50": 42.33684210526316,
+            "p95": 44.936910016977926,
+            "max": 45.225806451612904
+          },
+          "energy_j_per_token": {
+            "n": 3,
+            "mean": 0.6536334635416666,
+            "std": 0.004133972995365945,
+            "min": 0.64984228515625,
+            "p50": 0.65301708984375,
+            "p95": 0.6575386230468749,
+            "max": 0.658041015625
+          },
+          "peak_mem_used_mib": 7967.30859375,
+          "failed_requests": 0
+        }
+      }
+    }
+  },
+  "mmlu": {
+    "n": 285,
+    "correct": 200,
+    "accuracy": 0.7017543859649122,
+    "ci95": [
+      0.6462427325823163,
+      0.7518993632930699
+    ],
+    "unparsed": 0,
+    "by_subject": {
+      "abstract_algebra": 0.4,
+      "anatomy": 0.8,
+      "astronomy": 0.4,
+      "business_ethics": 1.0,
+      "clinical_knowledge": 0.6,
+      "college_biology": 0.8,
+      "college_chemistry": 0.8,
+      "college_computer_science": 0.8,
+      "college_mathematics": 0.6,
+      "college_medicine": 0.8,
+      "college_physics": 0.4,
+      "computer_security": 1.0,
+      "conceptual_physics": 0.6,
+      "econometrics": 0.8,
+      "electrical_engineering": 0.4,
+      "elementary_mathematics": 0.6,
+      "formal_logic": 0.6,
+      "global_facts": 0.2,
+      "high_school_biology": 1.0,
+      "high_school_chemistry": 0.6,
+      "high_school_computer_science": 0.8,
+      "high_school_european_history": 0.6,
+      "high_school_geography": 0.8,
+      "high_school_government_and_politics": 1.0,
+      "high_school_macroeconomics": 0.4,
+      "high_school_mathematics": 0.4,
+      "high_school_microeconomics": 1.0,
+      "high_school_physics": 0.2,
+      "high_school_psychology": 1.0,
+      "high_school_statistics": 0.6,
+      "high_school_us_history": 1.0,
+      "high_school_world_history": 0.8,
+      "human_aging": 1.0,
+      "human_sexuality": 0.8,
+      "international_law": 1.0,
+      "jurisprudence": 0.6,
+      "logical_fallacies": 0.6,
+      "machine_learning": 0.8,
+      "management": 0.6,
+      "marketing": 1.0,
+      "medical_genetics": 0.8,
+      "miscellaneous": 0.8,
+      "moral_disputes": 0.8,
+      "moral_scenarios": 0.2,
+      "nutrition": 1.0,
+      "philosophy": 0.4,
+      "prehistory": 0.8,
+      "professional_accounting": 0.0,
+      "professional_law": 0.4,
+      "professional_medicine": 1.0,
+      "professional_psychology": 0.8,
+      "public_relations": 0.6,
+      "security_studies": 1.0,
+      "sociology": 0.8,
+      "us_foreign_policy": 0.8,
+      "virology": 0.6,
+      "world_religions": 1.0
+    },
+    "answers": [
+      {
+        "id": "mmlu-test-5",
+        "expected": "A",
+        "choice": "C",
+        "reply": "C"
+      },
+      {
+        "id": "mmlu-test-33",
+        "expected": "C",
+        "choice": "C",
+        "reply": "C"
+      },
+      {
+        "id": "mmlu-test-49",
+        "expected": "B",
+        "choice": "B",
+        "reply": "B"
+      },
+      {
+        "id": "mmlu-test-53",
+        "expected": "C",
+        "choice": "D",
+        "reply": "D"
+      },
+      {
+        "id": "mmlu-test-97",
+        "expected": "C",
+        "choice": "B",
+        "reply": "B"
+      },
+      {
+        "id": "mmlu-test-177",
+        "expected": "A",
+        "choice": "A",
+        "reply": "A"
+      },
+      {
+        "id": "mmlu-test-203",
+        "expected": "B",
+        "choice": "B",
+        "reply": "B"
+      },
+      {
+        "id": "mmlu-test-222",
+        "expected": "C",
+        "choice": "C",
+        "reply": "C"
+      },
+      {
+        "id": "mmlu-test-224",
+        "expected": "D",
+        "choice": "A",
+        "reply": "A"
+      },
+      {
+        "id": "mmlu-test-230",
+        "expected": "A",
+        "choice": "A",
+        "reply": "A"
+      },
+      {
+        "id": "mmlu-test-270",
+        "expected": "D",
+        "choice": "D",
+        "reply": "D"
+      },
+      {
+        "id": "mmlu-test-290",
+        "expected": "C",
+        "choice": "C",
+        "reply": "C"
+      },
+      {
+        "id": "mmlu-test-326",
+        "expected": "B",
+        "choice": "C",
+        "reply": "C"
+      },
+      {
+        "id": "mmlu-test-364",
+        "expected": "C",
+        "choice": "D",
+        "reply": "D"
+      },
+      {
+        "id": "mmlu-test-384",
+        "expected": "A",
+        "choice": "D",
+        "reply": "D"
+      },
+      {
+        "id": "mmlu-test-399",
+        "expected": "D",
+        "choice": "D",
+        "reply": "D"
+      },
+      {
+        "id": "mmlu-test-404",
+        "expected": "C",
+        "choice": "C",
+        "reply": "C"
+      },
+      {
+        "id": "mmlu-test-423",
+        "expected": "B",
+        "choice": "B",
+        "reply": "B"
+      },
+      {
+        "id": "mmlu-test-466",
+        "expected": "A",
+        "choice": "A",
+        "reply": "A"
+      },
+      {
+        "id": "mmlu-test-483",
+        "expected": "C",
+        "choice": "C",
+        "reply": "C"
+      },
+      {
+        "id": "mmlu-test-524",
+        "expected": "B",
+        "choice": "A",
+        "reply": "A"
+      },
+      {
+        "id": "mmlu-test-537",
+        "expected": "C",
+        "choice": "A",
+        "reply": "A"
+      },
+      {
+        "id": "mmlu-test-562",
+        "expected": "B",
+        "choice": "B",
+        "reply": "B"
+      },
+      {
+        "id": "mmlu-test-615",
+        "expected": "A",
+        "choice": "A",
+        "reply": "A"
+      },
+      {
+        "id": "mmlu-test-645",
+        "expected": "A",
+        "choice": "A",
+        "reply": "A"
+      },
+      {
+        "id": "mmlu-test-777",
+        "expected": "D",
+        "choice": "D",
+        "reply": "D"
+      },
+      {
+        "id": "mmlu-test-836",
+        "expected": "D",
+        "choice": "D",
+        "reply": "D"
+      },
+      {
+        "id": "mmlu-test-842",
+        "expected": "D",
+        "choice": "D",
+        "reply": "D"
+      },
+      {
+        "id": "mmlu-test-872",
+        "expected": "C",
+        "choice": "C",
+        "reply": "C"
+      },
+      {
+        "id": "mmlu-test-895",
+        "expected": "D",
+        "choice": "C",
+        "reply": "C"
+      },
+      {
+        "id": "mmlu-test-922",
+        "expected": "D",
+        "choice": "A",
+        "reply": "A"
+      },
+      {
+        "id": "mmlu-test-936",
+        "expected": "B",
+        "choice": "B",
+        "reply": "B"
+      },
+      {
+        "id": "mmlu-test-951",
+        "expected": "C",
+        "choice": "C",
+        "reply": "C"
+      },
+      {
+        "id": "mmlu-test-974",
+        "expected": "A",
+        "choice": "A",
+        "reply": "A"
+      },
+      {
+        "id": "mmlu-test-977",
+        "expected": "B",
+        "choice": "B",
+        "reply": "B"
+      },
+      {
+        "id": "mmlu-test-1029",
+        "expected": "A",
+        "choice": "A",
+        "reply": "A"
+      },
+      {
+        "id": "mmlu-test-1052",
+        "expected": "D",
+        "choice": "D",
+        "reply": "D"
+      },
+      {
+        "id": "mmlu-test-1057",
+        "expected": "B",
+        "choice": "B",
+        "reply": "B"
+      },
+      {
+        "id": "mmlu-test-1062",
+        "expected": "A",
+        "choice": "D",
+        "reply": "D"
+      },
+      {
+        "id": "mmlu-test-1066",
+        "expected": "D",
+        "choice": "D",
+        "reply": "D"
+      },
+      {
+        "id": "mmlu-test-1097",
+        "expected": "D",
+        "choice": "D",
+        "reply": "D"
+      },
+      {
+        "id": "mmlu-test-1103",
+        "expected": "C",
+        "choice": "C",
+        "reply": "C"
+      },
+      {
+        "id": "mmlu-test-1107",
+        "expected": "B",
+        "choice": "B",
+        "reply": "B"
+      },
+      {
+        "id": "mmlu-test-1166",
+        "expected": "D",
+        "choice": "C",
+        "reply": "C"
+      },
+      {
+        "id": "mmlu-test-1188",
+        "expected": "C",
+        "choice": "B",
+        "reply": "B"
+      },
+      {
+        "id": "mmlu-test-1196",
+        "expected": "B",
+        "choice": "B",
+        "reply": "B"
+      },
+      {
+        "id": "mmlu-test-1298",
+        "expected": "B",
+        "choice": "C",
+        "reply": "C"
+      },
+      {
+        "id": "mmlu-test-1352",
+        "expected": "B",
+        "choice": "B",
+        "reply": "B"
+      },
+      {
+        "id": "mmlu-test-1356",
+        "expected": "D",
+        "choice": "D",
+        "reply": "D"
+      },
+      {
+        "id": "mmlu-test-1367",
+        "expected": "C",
+        "choice": "C",
+        "reply": "C"
+      },
+      {
+        "id": "mmlu-test-1400",
+        "expected": "D",
+        "choice": "B",
+        "reply": "B"
+      },
+      {
+        "id": "mmlu-test-1410",
+        "expected": "B",
+        "choice": "A",
+        "reply": "A"
+      },
+      {
+        "id": "mmlu-test-1411",
+        "expected": "C",
+        "choice": "C",
+        "reply": "C"
+      },
+      {
+        "id": "mmlu-test-1432",
+        "expected": "D",
+        "choice": "C",
+        "reply": "C"
+      },
+      {
+        "id": "mmlu-test-1462",
+        "expected": "C",
+        "choice": "C",
+        "reply": "C"
+      },
+      {
+        "id": "mmlu-test-1479",
+        "expected": "A",
+        "choice": "A",
+        "reply": "A"
+      },
+      {
+        "id": "mmlu-test-1495",
+        "expected": "A",
+        "choice": "A",
+        "reply": "A"
+      },
+      {
+        "id": "mmlu-test-1499",
+        "expected": "C",
+        "choice": "C",
+        "reply": "C"
+      },
+      {
+        "id": "mmlu-test-1543",
+        "expected": "C",
+        "choice": "C",
+        "reply": "C"
+      },
+      {
+        "id": "mmlu-test-1561",
+        "expected": "C",
+        "choice": "C",
+        "reply": "C"
+      },
+      {
+        "id": "mmlu-test-1607",
+        "expected": "A",
+        "choice": "B",
+        "reply": "B"
+      },
+      {
+        "id": "mmlu-test-1632",
+        "expected": "C",
+        "choice": "C",
+        "reply": "C"
+      },
+      {
+        "id": "mmlu-test-1685",
+        "expected": "B",
+        "choice": "B",
+        "reply": "B"
+      },
+      {
+        "id": "mmlu-test-1710",
+        "expected": "B",
+        "choice": "A",
+        "reply": "A"
+      },
+      {
+        "id": "mmlu-test-1776",
+        "expected": "D",
+        "choice": "D",
+        "reply": "D"
+      },
+      {
+        "id": "mmlu-test-1816",
+        "expected": "B",
+        "choice": "B",
+        "reply": "B"
+      },
+      {
+        "id": "mmlu-test-1817",
+        "expected": "D",
+        "choice": "D",
+        "reply": "D"
+      },
+      {
+        "id": "mmlu-test-1846",
+        "expected": "C",
+        "choice": "C",
+        "reply": "C"
+      },
+      {
+        "id": "mmlu-test-1871",
+        "expected": "B",
+        "choice": "D",
+        "reply": "D"
+      },
+      {
+        "id": "mmlu-test-1918",
+        "expected": "B",
+        "choice": "B",
+        "reply": "B"
+      },
+      {
+        "id": "mmlu-test-1947",
+        "expected": "A",
+        "choice": "A",
+        "reply": "A"
+      },
+      {
+        "id": "mmlu-test-1994",
+        "expected": "B",
+        "choice": "C",
+        "reply": "C"
+      },
+      {
+        "id": "mmlu-test-1997",
+        "expected": "A",
+        "choice": "D",
+        "reply": "D"
+      },
+      {
+        "id": "mmlu-test-2045",
+        "expected": "A",
+        "choice": "C",
+        "reply": "C"
+      },
+      {
+        "id": "mmlu-test-2061",
+        "expected": "C",
+        "choice": "C",
+        "reply": "C"
+      },
+      {
+        "id": "mmlu-test-2128",
+        "expected": "C",
+        "choice": "A",
+        "reply": "A"
+      },
+      {
+        "id": "mmlu-test-2235",
+        "expected": "C",
+        "choice": "C",
+        "reply": "C"
+      },
+      {
+        "id": "mmlu-test-2341",
+        "expected": "C",
+        "choice": "C",
+        "reply": "C"
+      },
+      {
+        "id": "mmlu-test-2345",
+        "expected": "C",
+        "choice": "B",
+        "reply": "B"
+      },
+      {
+        "id": "mmlu-test-2426",
+        "expected": "C",
+        "choice": "C",
+        "reply": "C"
+      },
+      {
+        "id": "mmlu-test-2469",
+        "expected": "D",
+        "choice": "C",
+        "reply": "C"
+      },
+      {
+        "id": "mmlu-test-2513",
+        "expected": "D",
+        "choice": "D",
+        "reply": "D"
+      },
+      {
+        "id": "mmlu-test-2520",
+        "expected": "B",
+        "choice": "B",
+        "reply": "B"
+      },
+      {
+        "id": "mmlu-test-2545",
+        "expected": "A",
+        "choice": "A",
+        "reply": "A"
+      },
+      {
+        "id": "mmlu-test-2566",
+        "expected": "A",
+        "choice": "C",
+        "reply": "C"
+      },
+      {
+        "id": "mmlu-test-2580",
+        "expected": "B",
+        "choice": "A",
+        "reply": "A"
+      },
+      {
+        "id": "mmlu-test-2605",
+        "expected": "D",
+        "choice": "B",
+        "reply": "B"
+      },
+      {
+        "id": "mmlu-test-2625",
+        "expected": "D",
+        "choice": "D",
+        "reply": "D"
+      },
+      {
+        "id": "mmlu-test-2644",
+        "expected": "B",
+        "choice": "D",
+        "reply": "D"
+      },
+      {
+        "id": "mmlu-test-2645",
+        "expected": "C",
+        "choice": "B",
+        "reply": "B"
+      },
+      {
+        "id": "mmlu-test-2792",
+        "expected": "D",
+        "choice": "D",
+        "reply": "D"
+      },
+      {
+        "id": "mmlu-test-2817",
+        "expected": "B",
+        "choice": "B",
+        "reply": "B"
+      },
+      {
+        "id": "mmlu-test-2831",
+        "expected": "D",
+        "choice": "D",
+        "reply": "D"
+      },
+      {
+        "id": "mmlu-test-2866",
+        "expected": "A",
+        "choice": "A",
+        "reply": "A"
+      },
+      {
+        "id": "mmlu-test-2963",
+        "expected": "C",
+        "choice": "C",
+        "reply": "C"
+      },
+      {
+        "id": "mmlu-test-2987",
+        "expected": "C",
+        "choice": "C",
+        "reply": "C"
+      },
+      {
+        "id": "mmlu-test-3026",
+        "expected": "D",
+        "choice": "D",
+        "reply": "D"
+      },
+      {
+        "id": "mmlu-test-3027",
+        "expected": "C",
+        "choice": "C",
+        "reply": "C"
+      },
+      {
+        "id": "mmlu-test-3135",
+        "expected": "B",
+        "choice": "A",
+        "reply": "A"
+      },
+      {
+        "id": "mmlu-test-3147",
+        "expected": "C",
+        "choice": "B",
+        "reply": "B"
+      },
+      {
+        "id": "mmlu-test-3190",
+        "expected": "A",
+        "choice": "A",
+        "reply": "A"
+      },
+      {
+        "id": "mmlu-test-3193",
+        "expected": "C",
+        "choice": "C",
+        "reply": "C"
+      },
+      {
+        "id": "mmlu-test-3215",
+        "expected": "B",
+        "choice": "D",
+        "reply": "D"
+      },
+      {
+        "id": "mmlu-test-3242",
+        "expected": "D",
+        "choice": "D",
+        "reply": "D"
+      },
+      {
+        "id": "mmlu-test-3268",
+        "expected": "B",
+        "choice": "B",
+        "reply": "B"
+      },
+      {
+        "id": "mmlu-test-3291",
+        "expected": "C",
+        "choice": "C",
+        "reply": "C"
+      },
+      {
+        "id": "mmlu-test-3302",
+        "expected": "C",
+        "choice": "B",
+        "reply": "B"
+      },
+      {
+        "id": "mmlu-test-3315",
+        "expected": "C",
+        "choice": "C",
+        "reply": "C"
+      },
+      {
+        "id": "mmlu-test-3320",
+        "expected": "B",
+        "choice": "D",
+        "reply": "D"
+      },
+      {
+        "id": "mmlu-test-3420",
+        "expected": "B",
+        "choice": "B",
+        "reply": "B"
+      },
+      {
+        "id": "mmlu-test-3517",
+        "expected": "B",
+        "choice": "B",
+        "reply": "B"
+      },
+      {
+        "id": "mmlu-test-3547",
+        "expected": "C",
+        "choice": "C",
+        "reply": "C"
+      },
+      {
+        "id": "mmlu-test-3581",
+        "expected": "B",
+        "choice": "B",
+        "reply": "B"
+      },
+      {
+        "id": "mmlu-test-3621",
+        "expected": "A",
+        "choice": "A",
+        "reply": "A"
+      },
+      {
+        "id": "mmlu-test-3627",
+        "expected": "D",
+        "choice": "C",
+        "reply": "C"
+      },
+      {
+        "id": "mmlu-test-3700",
+        "expected": "D",
+        "choice": "D",
+        "reply": "D"
+      },
+      {
+        "id": "mmlu-test-3705",
+        "expected": "D",
+        "choice": "D",
+        "reply": "D"
+      },
+      {
+        "id": "mmlu-test-3778",
+        "expected": "C",
+        "choice": "C",
+        "reply": "C"
+      },
+      {
+        "id": "mmlu-test-3795",
+        "expected": "C",
+        "choice": "C",
+        "reply": "C"
+      },
+      {
+        "id": "mmlu-test-3818",
+        "expected": "A",
+        "choice": "A",
+        "reply": "A"
+      },
+      {
+        "id": "mmlu-test-3978",
+        "expected": "D",
+        "choice": "B",
+        "reply": "B"
+      },
+      {
+        "id": "mmlu-test-4052",
+        "expected": "B",
+        "choice": "D",
+        "reply": "D"
+      },
+      {
+        "id": "mmlu-test-4068",
+        "expected": "C",
+        "choice": "D",
+        "reply": "D"
+      },
+      {
+        "id": "mmlu-test-4090",
+        "expected": "A",
+        "choice": "A",
+        "reply": "A"
+      },
+      {
+        "id": "mmlu-test-4134",
+        "expected": "D",
+        "choice": "D",
+        "reply": "D"
+      },
+      {
+        "id": "mmlu-test-4270",
+        "expected": "B",
+        "choice": "D",
+        "reply": "D"
+      },
+      {
+        "id": "mmlu-test-4287",
+        "expected": "C",
+        "choice": "D",
+        "reply": "D"
+      },
+      {
+        "id": "mmlu-test-4394",
+        "expected": "B",
+        "choice": "B",
+        "reply": "B"
+      },
+      {
+        "id": "mmlu-test-4410",
+        "expected": "A",
+        "choice": "C",
+        "reply": "C"
+      },
+      {
+        "id": "mmlu-test-4477",
+        "expected": "C",
+        "choice": "C",
+        "reply": "C"
+      },
+      {
+        "id": "mmlu-test-4546",
+        "expected": "D",
+        "choice": "D",
+        "reply": "D"
+      },
+      {
+        "id": "mmlu-test-4583",
+        "expected": "B",
+        "choice": "B",
+        "reply": "B"
+      },
+      {
+        "id": "mmlu-test-4648",
+        "expected": "D",
+        "choice": "D",
+        "reply": "D"
+      },
+      {
+        "id": "mmlu-test-4659",
+        "expected": "D",
+        "choice": "D",
+        "reply": "D"
+      },
+      {
+        "id": "mmlu-test-4714",
+        "expected": "D",
+        "choice": "D",
+        "reply": "D"
+      },
+      {
+        "id": "mmlu-test-4740",
+        "expected": "D",
+        "choice": "D",
+        "reply": "D"
+      },
+      {
+        "id": "mmlu-test-4765",
+        "expected": "D",
+        "choice": "B",
+        "reply": "B"
+      },
+      {
+        "id": "mmlu-test-4792",
+        "expected": "C",
+        "choice": "D",
+        "reply": "D"
+      },
+      {
+        "id": "mmlu-test-4798",
+        "expected": "A",
+        "choice": "D",
+        "reply": "D"
+      },
+      {
+        "id": "mmlu-test-4805",
+        "expected": "A",
+        "choice": "B",
+        "reply": "B"
+      },
+      {
+        "id": "mmlu-test-4950",
+        "expected": "B",
+        "choice": "B",
+        "reply": "B"
+      },
+      {
+        "id": "mmlu-test-5061",
+        "expected": "A",
+        "choice": "A",
+        "reply": "A"
+      },
+      {
+        "id": "mmlu-test-5227",
+        "expected": "B",
+        "choice": "B",
+        "reply": "B"
+      },
+      {
+        "id": "mmlu-test-5267",
+        "expected": "B",
+        "choice": "B",
+        "reply": "B"
+      },
+      {
+        "id": "mmlu-test-5323",
+        "expected": "A",
+        "choice": "A",
+        "reply": "A"
+      },
+      {
+        "id": "mmlu-test-5457",
+        "expected": "D",
+        "choice": "D",
+        "reply": "D"
+      },
+      {
+        "id": "mmlu-test-5469",
+        "expected": "A",
+        "choice": "B",
+        "reply": "B"
+      },
+      {
+        "id": "mmlu-test-5488",
+        "expected": "A",
+        "choice": "A",
+        "reply": "A"
+      },
+      {
+        "id": "mmlu-test-5610",
+        "expected": "D",
+        "choice": "C",
+        "reply": "C"
+      },
+      {
+        "id": "mmlu-test-5632",
+        "expected": "A",
+        "choice": "A",
+        "reply": "A"
+      },
+      {
+        "id": "mmlu-test-5659",
+        "expected": "C",
+        "choice": "C",
+        "reply": "C"
+      },
+      {
+        "id": "mmlu-test-5784",
+        "expected": "B",
+        "choice": "B",
+        "reply": "B"
+      },
+      {
+        "id": "mmlu-test-5794",
+        "expected": "B",
+        "choice": "B",
+        "reply": "B"
+      },
+      {
+        "id": "mmlu-test-5802",
+        "expected": "C",
+        "choice": "C",
+        "reply": "C"
+      },
+      {
+        "id": "mmlu-test-5810",
+        "expected": "A",
+        "choice": "A",
+        "reply": "A"
+      },
+      {
+        "id": "mmlu-test-5858",
+        "expected": "A",
+        "choice": "A",
+        "reply": "A"
+      },
+      {
+        "id": "mmlu-test-5870",
+        "expected": "B",
+        "choice": "B",
+        "reply": "B"
+      },
+      {
+        "id": "mmlu-test-5883",
+        "expected": "D",
+        "choice": "C",
+        "reply": "C"
+      },
+      {
+        "id": "mmlu-test-6014",
+        "expected": "B",
+        "choice": "B",
+        "reply": "B"
+      },
+      {
+        "id": "mmlu-test-6026",
+        "expected": "C",
+        "choice": "C",
+        "reply": "C"
+      },
+      {
+        "id": "mmlu-test-6119",
+        "expected": "C",
+        "choice": "C",
+        "reply": "C"
+      },
+      {
+        "id": "mmlu-test-6137",
+        "expected": "D",
+        "choice": "D",
+        "reply": "D"
+      },
+      {
+        "id": "mmlu-test-6236",
+        "expected": "A",
+        "choice": "A",
+        "reply": "A"
+      },
+      {
+        "id": "mmlu-test-6244",
+        "expected": "A",
+        "choice": "A",
+        "reply": "A"
+      },
+      {
+        "id": "mmlu-test-6301",
+        "expected": "C",
+        "choice": "C",
+        "reply": "C"
+      },
+      {
+        "id": "mmlu-test-6321",
+        "expected": "C",
+        "choice": "C",
+        "reply": "C"
+      },
+      {
+        "id": "mmlu-test-6335",
+        "expected": "C",
+        "choice": "C",
+        "reply": "C"
+      },
+      {
+        "id": "mmlu-test-6341",
+        "expected": "D",
+        "choice": "B",
+        "reply": "B"
+      },
+      {
+        "id": "mmlu-test-6406",
+        "expected": "B",
+        "choice": "B",
+        "reply": "B"
+      },
+      {
+        "id": "mmlu-test-6412",
+        "expected": "B",
+        "choice": "B",
+        "reply": "B"
+      },
+      {
+        "id": "mmlu-test-6445",
+        "expected": "C",
+        "choice": "C",
+        "reply": "C"
+      },
+      {
+        "id": "mmlu-test-6466",
+        "expected": "B",
+        "choice": "B",
+        "reply": "B"
+      },
+      {
+        "id": "mmlu-test-6467",
+        "expected": "C",
+        "choice": "C",
+        "reply": "C"
+      },
+      {
+        "id": "mmlu-test-6520",
+        "expected": "B",
+        "choice": "B",
+        "reply": "B"
+      },
+      {
+        "id": "mmlu-test-6534",
+        "expected": "A",
+        "choice": "A",
+        "reply": "A"
+      },
+      {
+        "id": "mmlu-test-6579",
+        "expected": "A",
+        "choice": "A",
+        "reply": "A"
+      },
+      {
+        "id": "mmlu-test-6590",
+        "expected": "C",
+        "choice": "A",
+        "reply": "A"
+      },
+      {
+        "id": "mmlu-test-6625",
+        "expected": "C",
+        "choice": "C",
+        "reply": "C"
+      },
+      {
+        "id": "mmlu-test-6657",
+        "expected": "B",
+        "choice": "C",
+        "reply": "C"
+      },
+      {
+        "id": "mmlu-test-6666",
+        "expected": "C",
+        "choice": "C",
+        "reply": "C"
+      },
+      {
+        "id": "mmlu-test-6677",
+        "expected": "D",
+        "choice": "D",
+        "reply": "D"
+      },
+      {
+        "id": "mmlu-test-6687",
+        "expected": "C",
+        "choice": "C",
+        "reply": "C"
+      },
+      {
+        "id": "mmlu-test-6780",
+        "expected": "A",
+        "choice": "C",
+        "reply": "C"
+      },
+      {
+        "id": "mmlu-test-6811",
+        "expected": "D",
+        "choice": "D",
+        "reply": "D"
+      },
+      {
+        "id": "mmlu-test-6830",
+        "expected": "B",
+        "choice": "A",
+        "reply": "A"
+      },
+      {
+        "id": "mmlu-test-6843",
+        "expected": "C",
+        "choice": "C",
+        "reply": "C"
+      },
+      {
+        "id": "mmlu-test-6847",
+        "expected": "A",
+        "choice": "D",
+        "reply": "D"
+      },
+      {
+        "id": "mmlu-test-6863",
+        "expected": "D",
+        "choice": "D",
+        "reply": "D"
+      },
+      {
+        "id": "mmlu-test-6868",
+        "expected": "D",
+        "choice": "D",
+        "reply": "D"
+      },
+      {
+        "id": "mmlu-test-6941",
+        "expected": "C",
+        "choice": "C",
+        "reply": "C"
+      },
+      {
+        "id": "mmlu-test-6956",
+        "expected": "B",
+        "choice": "C",
+        "reply": "C"
+      },
+      {
+        "id": "mmlu-test-6985",
+        "expected": "C",
+        "choice": "C",
+        "reply": "C"
+      },
+      {
+        "id": "mmlu-test-6991",
+        "expected": "A",
+        "choice": "A",
+        "reply": "A"
+      },
+      {
+        "id": "mmlu-test-7002",
+        "expected": "A",
+        "choice": "D",
+        "reply": "D"
+      },
+      {
+        "id": "mmlu-test-7029",
+        "expected": "A",
+        "choice": "A",
+        "reply": "A"
+      },
+      {
+        "id": "mmlu-test-7060",
+        "expected": "C",
+        "choice": "C",
+        "reply": "C"
+      },
+      {
+        "id": "mmlu-test-7065",
+        "expected": "C",
+        "choice": "C",
+        "reply": "C"
+      },
+      {
+        "id": "mmlu-test-7096",
+        "expected": "C",
+        "choice": "C",
+        "reply": "C"
+      },
+      {
+        "id": "mmlu-test-7169",
+        "expected": "C",
+        "choice": "C",
+        "reply": "C"
+      },
+      {
+        "id": "mmlu-test-7178",
+        "expected": "A",
+        "choice": "A",
+        "reply": "A"
+      },
+      {
+        "id": "mmlu-test-7296",
+        "expected": "A",
+        "choice": "A",
+        "reply": "A"
+      },
+      {
+        "id": "mmlu-test-7309",
+        "expected": "A",
+        "choice": "A",
+        "reply": "A"
+      },
+      {
+        "id": "mmlu-test-7334",
+        "expected": "D",
+        "choice": "B",
+        "reply": "B"
+      },
+      {
+        "id": "mmlu-test-7360",
+        "expected": "C",
+        "choice": "C",
+        "reply": "C"
+      },
+      {
+        "id": "mmlu-test-7373",
+        "expected": "C",
+        "choice": "C",
+        "reply": "C"
+      },
+      {
+        "id": "mmlu-test-7650",
+        "expected": "B",
+        "choice": "B",
+        "reply": "B"
+      },
+      {
+        "id": "mmlu-test-7751",
+        "expected": "B",
+        "choice": "A",
+        "reply": "A"
+      },
+      {
+        "id": "mmlu-test-7865",
+        "expected": "C",
+        "choice": "C",
+        "reply": "C"
+      },
+      {
+        "id": "mmlu-test-7967",
+        "expected": "C",
+        "choice": "C",
+        "reply": "C"
+      },
+      {
+        "id": "mmlu-test-8133",
+        "expected": "B",
+        "choice": "B",
+        "reply": "B"
+      },
+      {
+        "id": "mmlu-test-8196",
+        "expected": "D",
+        "choice": "C",
+        "reply": "C"
+      },
+      {
+        "id": "mmlu-test-8248",
+        "expected": "D",
+        "choice": "D",
+        "reply": "D"
+      },
+      {
+        "id": "mmlu-test-8253",
+        "expected": "B",
+        "choice": "B",
+        "reply": "B"
+      },
+      {
+        "id": "mmlu-test-8271",
+        "expected": "D",
+        "choice": "D",
+        "reply": "D"
+      },
+      {
+        "id": "mmlu-test-8511",
+        "expected": "C",
+        "choice": "C",
+        "reply": "C"
+      },
+      {
+        "id": "mmlu-test-8678",
+        "expected": "A",
+        "choice": "B",
+        "reply": "B"
+      },
+      {
+        "id": "mmlu-test-8769",
+        "expected": "D",
+        "choice": "C",
+        "reply": "C"
+      },
+      {
+        "id": "mmlu-test-8863",
+        "expected": "A",
+        "choice": "C",
+        "reply": "C"
+      },
+      {
+        "id": "mmlu-test-9055",
+        "expected": "C",
+        "choice": "C",
+        "reply": "C"
+      },
+      {
+        "id": "mmlu-test-9378",
+        "expected": "A",
+        "choice": "C",
+        "reply": "C"
+      },
+      {
+        "id": "mmlu-test-9414",
+        "expected": "B",
+        "choice": "B",
+        "reply": "B"
+      },
+      {
+        "id": "mmlu-test-9468",
+        "expected": "D",
+        "choice": "D",
+        "reply": "D"
+      },
+      {
+        "id": "mmlu-test-9497",
+        "expected": "B",
+        "choice": "B",
+        "reply": "B"
+      },
+      {
+        "id": "mmlu-test-9634",
+        "expected": "C",
+        "choice": "C",
+        "reply": "C"
+      },
+      {
+        "id": "mmlu-test-9713",
+        "expected": "D",
+        "choice": "D",
+        "reply": "D"
+      },
+      {
+        "id": "mmlu-test-9873",
+        "expected": "A",
+        "choice": "B",
+        "reply": "B"
+      },
+      {
+        "id": "mmlu-test-9923",
+        "expected": "A",
+        "choice": "D",
+        "reply": "D"
+      },
+      {
+        "id": "mmlu-test-9955",
+        "expected": "C",
+        "choice": "D",
+        "reply": "D"
+      },
+      {
+        "id": "mmlu-test-9974",
+        "expected": "B",
+        "choice": "B",
+        "reply": "B"
+      },
+      {
+        "id": "mmlu-test-10005",
+        "expected": "B",
+        "choice": "B",
+        "reply": "B"
+      },
+      {
+        "id": "mmlu-test-10103",
+        "expected": "B",
+        "choice": "D",
+        "reply": "D"
+      },
+      {
+        "id": "mmlu-test-10153",
+        "expected": "B",
+        "choice": "B",
+        "reply": "B"
+      },
+      {
+        "id": "mmlu-test-10207",
+        "expected": "B",
+        "choice": "B",
+        "reply": "B"
+      },
+      {
+        "id": "mmlu-test-10223",
+        "expected": "C",
+        "choice": "C",
+        "reply": "C"
+      },
+      {
+        "id": "mmlu-test-10312",
+        "expected": "C",
+        "choice": "C",
+        "reply": "C"
+      },
+      {
+        "id": "mmlu-test-10355",
+        "expected": "D",
+        "choice": "B",
+        "reply": "B"
+      },
+      {
+        "id": "mmlu-test-10372",
+        "expected": "C",
+        "choice": "A",
+        "reply": "A"
+      },
+      {
+        "id": "mmlu-test-10389",
+        "expected": "C",
+        "choice": "B",
+        "reply": "B"
+      },
+      {
+        "id": "mmlu-test-10520",
+        "expected": "A",
+        "choice": "C",
+        "reply": "C"
+      },
+      {
+        "id": "mmlu-test-10583",
+        "expected": "D",
+        "choice": "A",
+        "reply": "A"
+      },
+      {
+        "id": "mmlu-test-10907",
+        "expected": "B",
+        "choice": "C",
+        "reply": "C"
+      },
+      {
+        "id": "mmlu-test-11122",
+        "expected": "B",
+        "choice": "A",
+        "reply": "A"
+      },
+      {
+        "id": "mmlu-test-11206",
+        "expected": "A",
+        "choice": "D",
+        "reply": "D"
+      },
+      {
+        "id": "mmlu-test-11617",
+        "expected": "C",
+        "choice": "C",
+        "reply": "C"
+      },
+      {
+        "id": "mmlu-test-11745",
+        "expected": "B",
+        "choice": "B",
+        "reply": "B"
+      },
+      {
+        "id": "mmlu-test-12232",
+        "expected": "D",
+        "choice": "D",
+        "reply": "D"
+      },
+      {
+        "id": "mmlu-test-12312",
+        "expected": "C",
+        "choice": "C",
+        "reply": "C"
+      },
+      {
+        "id": "mmlu-test-12323",
+        "expected": "C",
+        "choice": "C",
+        "reply": "C"
+      },
+      {
+        "id": "mmlu-test-12345",
+        "expected": "D",
+        "choice": "D",
+        "reply": "D"
+      },
+      {
+        "id": "mmlu-test-12348",
+        "expected": "B",
+        "choice": "B",
+        "reply": "B"
+      },
+      {
+        "id": "mmlu-test-12438",
+        "expected": "C",
+        "choice": "C",
+        "reply": "C"
+      },
+      {
+        "id": "mmlu-test-12519",
+        "expected": "A",
+        "choice": "A",
+        "reply": "A"
+      },
+      {
+        "id": "mmlu-test-12834",
+        "expected": "C",
+        "choice": "C",
+        "reply": "C"
+      },
+      {
+        "id": "mmlu-test-12861",
+        "expected": "B",
+        "choice": "A",
+        "reply": "A"
+      },
+      {
+        "id": "mmlu-test-13045",
+        "expected": "D",
+        "choice": "D",
+        "reply": "D"
+      },
+      {
+        "id": "mmlu-test-13069",
+        "expected": "C",
+        "choice": "C",
+        "reply": "C"
+      },
+      {
+        "id": "mmlu-test-13073",
+        "expected": "D",
+        "choice": "D",
+        "reply": "D"
+      },
+      {
+        "id": "mmlu-test-13079",
+        "expected": "D",
+        "choice": "D",
+        "reply": "D"
+      },
+      {
+        "id": "mmlu-test-13091",
+        "expected": "B",
+        "choice": "C",
+        "reply": "C"
+      },
+      {
+        "id": "mmlu-test-13138",
+        "expected": "B",
+        "choice": "D",
+        "reply": "D"
+      },
+      {
+        "id": "mmlu-test-13216",
+        "expected": "A",
+        "choice": "A",
+        "reply": "A"
+      },
+      {
+        "id": "mmlu-test-13255",
+        "expected": "D",
+        "choice": "D",
+        "reply": "D"
+      },
+      {
+        "id": "mmlu-test-13273",
+        "expected": "D",
+        "choice": "D",
+        "reply": "D"
+      },
+      {
+        "id": "mmlu-test-13322",
+        "expected": "D",
+        "choice": "D",
+        "reply": "D"
+      },
+      {
+        "id": "mmlu-test-13340",
+        "expected": "D",
+        "choice": "D",
+        "reply": "D"
+      },
+      {
+        "id": "mmlu-test-13412",
+        "expected": "A",
+        "choice": "B",
+        "reply": "B"
+      },
+      {
+        "id": "mmlu-test-13506",
+        "expected": "C",
+        "choice": "C",
+        "reply": "C"
+      },
+      {
+        "id": "mmlu-test-13510",
+        "expected": "D",
+        "choice": "D",
+        "reply": "D"
+      },
+      {
+        "id": "mmlu-test-13549",
+        "expected": "C",
+        "choice": "C",
+        "reply": "C"
+      },
+      {
+        "id": "mmlu-test-13576",
+        "expected": "A",
+        "choice": "A",
+        "reply": "A"
+      },
+      {
+        "id": "mmlu-test-13658",
+        "expected": "D",
+        "choice": "D",
+        "reply": "D"
+      },
+      {
+        "id": "mmlu-test-13677",
+        "expected": "B",
+        "choice": "B",
+        "reply": "B"
+      },
+      {
+        "id": "mmlu-test-13689",
+        "expected": "A",
+        "choice": "A",
+        "reply": "A"
+      },
+      {
+        "id": "mmlu-test-13694",
+        "expected": "D",
+        "choice": "D",
+        "reply": "D"
+      },
+      {
+        "id": "mmlu-test-13703",
+        "expected": "A",
+        "choice": "B",
+        "reply": "B"
+      },
+      {
+        "id": "mmlu-test-13716",
+        "expected": "C",
+        "choice": "C",
+        "reply": "C"
+      },
+      {
+        "id": "mmlu-test-13721",
+        "expected": "D",
+        "choice": "C",
+        "reply": "C"
+      },
+      {
+        "id": "mmlu-test-13747",
+        "expected": "D",
+        "choice": "B",
+        "reply": "B"
+      },
+      {
+        "id": "mmlu-test-13771",
+        "expected": "A",
+        "choice": "A",
+        "reply": "A"
+      },
+      {
+        "id": "mmlu-test-13819",
+        "expected": "A",
+        "choice": "A",
+        "reply": "A"
+      },
+      {
+        "id": "mmlu-test-13911",
+        "expected": "B",
+        "choice": "B",
+        "reply": "B"
+      },
+      {
+        "id": "mmlu-test-13985",
+        "expected": "B",
+        "choice": "B",
+        "reply": "B"
+      },
+      {
+        "id": "mmlu-test-13995",
+        "expected": "C",
+        "choice": "C",
+        "reply": "C"
+      },
+      {
+        "id": "mmlu-test-14006",
+        "expected": "B",
+        "choice": "B",
+        "reply": "B"
+      },
+      {
+        "id": "mmlu-test-14014",
+        "expected": "B",
+        "choice": "B",
+        "reply": "B"
+      }
+    ],
+    "duration_s": 30.016191900000194
+  },
+  "perplexity": {
+    "ppl": 8.5856,
+    "ppl_err": 0.17659,
+    "ctx": 512,
+    "chunks": 64,
+    "gpu_layers": 99,
+    "duration_s": 22.16138879999926,
+    "command": [
+      "C:\\Users\\bitre\\Desktop\\llm-inference-bench\\tools\\llama.cpp\\llama-perplexity.exe",
+      "-m",
+      "C:\\Users\\bitre\\.ollama\\models\\blobs\\sha256-bfa0216b48c79e4518d5c69ee572eaf8b517892a19048b9e7388fb1442165cdb",
+      "-f",
+      "C:\\Users\\bitre\\Desktop\\llm-inference-bench\\data\\wikitext2_test.txt",
+      "-c",
+      "512",
+      "--chunks",
+      "64",
+      "-ngl",
+      "99",
+      "-b",
+      "512"
+    ]
+  }
+}
