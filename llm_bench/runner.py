@@ -49,6 +49,28 @@ def save_run(results_dir: Path, backend: str, cell: Cell, payload: dict[str, Any
     return path
 
 
+def _phase_ok(phase: str, payload: dict[str, Any]) -> bool:
+    if phase == "speed":
+        speed = payload.get("speed") or {}
+        return bool((speed.get("summary") or {}).get("decode_tps", {}).get("n"))
+    if phase == "mmlu":
+        return (payload.get("mmlu") or {}).get("accuracy") is not None
+    return (payload.get("perplexity") or {}).get("ppl") is not None
+
+
+def done_phases(results_dir: Path, backend: str, tag: str) -> set[str]:
+    """Phases with a good saved result for this backend and model, so a grid cut short (a Windows Update
+    restart ended the first overnight run) continues where it stopped instead of starting over."""
+    done: set[str] = set()
+    for path in results_dir.glob(f"*__{backend}__{safe_name(tag)}.json"):
+        try:
+            payload = json.loads(path.read_text(encoding="utf-8"))
+        except (OSError, json.JSONDecodeError):
+            continue
+        done |= {phase for phase in PHASES if _phase_ok(phase, payload)}
+    return done
+
+
 class Runner:
     def __init__(
         self,

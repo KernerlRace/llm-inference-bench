@@ -12,7 +12,7 @@ from .cost import load_prices
 from .gpu import GpuMonitor
 from .ollama import OllamaAdmin
 from .report import build_report
-from .runner import BACKENDS, PHASES, Runner
+from .runner import BACKENDS, PHASES, Runner, done_phases
 
 
 def cmd_check(args: argparse.Namespace) -> int:
@@ -51,8 +51,15 @@ def cmd_run(args: argparse.Namespace) -> int:
     )
     failed = 0
     for cell in cfg.select(args.only):
+        todo = phases
+        if args.resume:
+            done = done_phases(runner.results_dir, runner.backend, cell.tag)
+            todo = tuple(p for p in phases if p not in done)
+            if not todo:
+                print(f"[{cell.tag}] already measured ({', '.join(phases)}); skipping")
+                continue
         try:
-            if runner.run_cell(cell, phases) is None:
+            if runner.run_cell(cell, todo) is None:
                 failed += 1
         except Exception as exc:  # one broken cell must not lose the rest of an hour-long grid
             print(f"  FAILED {cell.tag}: {type(exc).__name__}: {exc}")
@@ -83,6 +90,7 @@ def main(argv: list[str] | None = None) -> int:
     run.add_argument("--only", nargs="*", help="substrings of the tags to run, e.g. 3b-instruct-q4")
     run.add_argument("--phases", default="speed,mmlu,ppl", help=f"comma-separated subset of {','.join(PHASES)}")
     run.add_argument("--pull", action="store_true", help="download missing models through Ollama")
+    run.add_argument("--resume", action="store_true", help="skip phases that already have a good saved result")
     run.add_argument("--llama-server", default="tools/llama.cpp/llama-server.exe")
     run.set_defaults(func=cmd_run)
 
