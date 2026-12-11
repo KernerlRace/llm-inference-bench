@@ -6,6 +6,8 @@ How fast, how good and how cheap is a local LLM on an 8 GB consumer GPU? This be
 7B at three quantizations (Q4_K_M, Q8_0, F16) on an RTX 3060 Ti. It measures latency, throughput, VRAM and power,
 checks the quality cost of each quantization, and turns it all into a price per million tokens next to AWS.
 
+*Developed in a private repository and moved to this account in November 2026, so the commit history here starts then.*
+
 **Results** (RTX 3060 Ti 8 GB, Windows 11, 2026-11-21):
 
 * **Size beats precision.** Q8_0 costs nothing measurable (+0.05–0.2% perplexity) and Q4_K_M about 5%. A
